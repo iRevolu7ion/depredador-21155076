@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, CardGrid, meta } from "@/components/site-chrome";
 
 export const Route = createFileRoute("/plagas")({
-  head: () => meta("Plagas y enfermedades — Raíz Viva", "Identifica plagas y enfermedades comunes y su solución biológica."),
+  head: () => meta("Plagas y enfermedades — Depredador", "Identifica plagas y enfermedades comunes y su solución biológica."),
   component: () => (
     <>
       <PageHero eyebrow="Plagas / Enfermedades" title="Identifica el problema, encuentra la solución" intro="Guía de las plagas y enfermedades más comunes y cómo controlarlas de forma biológica." />
