@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, CardGrid, meta } from "@/components/site-chrome";
 
 export const Route = createFileRoute("/catalogo")({
-  head: () => meta("Catálogo de productos — Raíz Viva", "Insectos benéficos, microorganismos, bioestimulantes y mejoradores de suelo."),
+  head: () => meta("Catálogo de productos — Depredador", "Insectos benéficos, microorganismos, bioestimulantes y mejoradores de suelo."),
   component: () => (
     <>
       <PageHero eyebrow="Catálogo" title="Catálogo de productos" intro="Soluciones biológicas listas para integrarse a tu programa de manejo." />

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Menu, X, Sprout } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import logo from "@/assets/logo-mark.png";
 
 export const NAV = [
   { to: "/", label: "Inicio" },
@@ -16,8 +17,12 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <Link to="/" className="flex items-center gap-2 font-display text-xl font-semibold text-primary">
-          <Sprout className="h-6 w-6" /> Raíz Viva
+        <Link to="/" className="flex items-center gap-3">
+          <img src={logo} alt="Depredador" className="h-10 w-auto" />
+          <span className="flex flex-col leading-none">
+            <span className="text-lg font-extrabold tracking-wide text-foreground">DEPREDADOR</span>
+            <span className="text-[10px] font-bold tracking-[0.2em] text-muted-foreground">CONTROL BIOLÓGICO</span>
+          </span>
         </Link>
         <nav className="hidden gap-6 lg:flex">
           {NAV.map((n) => (
@@ -54,7 +59,7 @@ export function SiteFooter() {
     <footer className="bg-primary text-primary-foreground">
       <div className="mx-auto grid max-w-7xl gap-8 px-6 py-12 md:grid-cols-3">
         <div>
-          <p className="font-display text-2xl">Raíz Viva</p>
+          <p className="font-display text-2xl">Depredador</p>
           <p className="mt-2 text-sm opacity-80">Control biológico para una agricultura sana y productiva.</p>
         </div>
         <div className="flex flex-col gap-2 text-sm">
@@ -63,7 +68,7 @@ export function SiteFooter() {
           ))}
         </div>
         <div className="text-sm opacity-80">
-          <p>contacto@raizviva.mx</p>
+          <p>contacto@depredador.mx</p>
           <p>+52 000 000 0000</p>
           <p>Chihuahua, México</p>
         </div>

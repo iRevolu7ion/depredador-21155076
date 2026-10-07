@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, CardGrid, meta } from "@/components/site-chrome";
 
 export const Route = createFileRoute("/nosotros")({
-  head: () => meta("Nosotros — Raíz Viva", "Conoce nuestra misión: agricultura sostenible a través del control biológico."),
+  head: () => meta("Nosotros — Depredador", "Conoce nuestra misión: agricultura sostenible a través del control biológico."),
   component: () => (
     <>
       <PageHero eyebrow="Nosotros" title="Cultivamos el equilibrio natural" intro="Somos un equipo de agrónomos y biólogos que ayuda a los productores a proteger sus cultivos aprovechando a los aliados de la naturaleza." />
