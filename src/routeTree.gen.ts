@@ -10,33 +10,92 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CatalogoRouteImport } from './routes/catalogo'
+import { Route as NosotrosRouteImport } from './routes/nosotros'
+import { Route as NutricionRouteImport } from './routes/nutricion'
+import { Route as PlagasRouteImport } from './routes/plagas'
+import { Route as RegenerativoRouteImport } from './routes/regenerativo'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CatalogoRoute = CatalogoRouteImport.update({
+  id: '/catalogo',
+  path: '/catalogo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NosotrosRoute = NosotrosRouteImport.update({
+  id: '/nosotros',
+  path: '/nosotros',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NutricionRoute = NutricionRouteImport.update({
+  id: '/nutricion',
+  path: '/nutricion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlagasRoute = PlagasRouteImport.update({
+  id: '/plagas',
+  path: '/plagas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegenerativoRoute = RegenerativoRouteImport.update({
+  id: '/regenerativo',
+  path: '/regenerativo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/catalogo': typeof CatalogoRoute
+  '/nosotros': typeof NosotrosRoute
+  '/nutricion': typeof NutricionRoute
+  '/plagas': typeof PlagasRoute
+  '/regenerativo': typeof RegenerativoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/catalogo': typeof CatalogoRoute
+  '/nosotros': typeof NosotrosRoute
+  '/nutricion': typeof NutricionRoute
+  '/plagas': typeof PlagasRoute
+  '/regenerativo': typeof RegenerativoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/catalogo': typeof CatalogoRoute
+  '/nosotros': typeof NosotrosRoute
+  '/nutricion': typeof NutricionRoute
+  '/plagas': typeof PlagasRoute
+  '/regenerativo': typeof RegenerativoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/catalogo' | '/nosotros' | '/nutricion' | '/plagas' | '/regenerativo'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    '/' | '/catalogo' | '/nosotros' | '/nutricion' | '/plagas' | '/regenerativo'
+  id:
+    | '__root__'
+    | '/'
+    | '/catalogo'
+    | '/nosotros'
+    | '/nutricion'
+    | '/plagas'
+    | '/regenerativo'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CatalogoRoute: typeof CatalogoRoute
+  NosotrosRoute: typeof NosotrosRoute
+  NutricionRoute: typeof NutricionRoute
+  PlagasRoute: typeof PlagasRoute
+  RegenerativoRoute: typeof RegenerativoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +107,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/catalogo': {
+      id: '/catalogo'
+      path: '/catalogo'
+      fullPath: '/catalogo'
+      preLoaderRoute: typeof CatalogoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nosotros': {
+      id: '/nosotros'
+      path: '/nosotros'
+      fullPath: '/nosotros'
+      preLoaderRoute: typeof NosotrosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nutricion': {
+      id: '/nutricion'
+      path: '/nutricion'
+      fullPath: '/nutricion'
+      preLoaderRoute: typeof NutricionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plagas': {
+      id: '/plagas'
+      path: '/plagas'
+      fullPath: '/plagas'
+      preLoaderRoute: typeof PlagasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/regenerativo': {
+      id: '/regenerativo'
+      path: '/regenerativo'
+      fullPath: '/regenerativo'
+      preLoaderRoute: typeof RegenerativoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CatalogoRoute: CatalogoRoute,
+  NosotrosRoute: NosotrosRoute,
+  NutricionRoute: NutricionRoute,
+  PlagasRoute: PlagasRoute,
+  RegenerativoRoute: RegenerativoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
