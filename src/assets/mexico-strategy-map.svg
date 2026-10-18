@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 230" fill="none">
+  <defs>
+    <linearGradient id="land" x1="164" y1="26" x2="244" y2="187" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DCE9D8"/>
+      <stop offset="1" stop-color="#AFC6AA"/>
+    </linearGradient>
+    <linearGradient id="highlight" x1="167" y1="43" x2="209" y2="86" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4C8059"/>
+      <stop offset="1" stop-color="#28533D"/>
+    </linearGradient>
+    <filter id="shadow" x="28" y="12" width="342" height="207" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#234331" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)" stroke="#FBFCF9" stroke-linejoin="round" stroke-width="2">
+    <path d="m69 28 18-8 18 2 20-2 24 4 21-2 22 3 19-1 19 6 11 10 5 12 10 10 4 13 12 9 13 5 17 10 14 11 8 9-9 7-12-2-13-8-11 1-9 9-10 14-12 12-12 5-11 11-15 7-12-5-9-11-11-9-10-11-11-5-8-12-10-6-8-12-8-9-5-13-10-6-9-12-6-13-11-7-11-5-10-7Z" fill="url(#land)"/>
+    <path d="m61 34 10 2 8 10 2 13-5 13-2 16-6 17-5 16-5 13-6-11 3-16 3-13 1-16 5-14-2-13Z" fill="#B8CEB1"/>
+    <path d="m157 42 18-3 14 3 14-1 8 10-2 12 5 9-7 12-14 3-10-5-11 3-12-6-7-11 3-12Z" fill="url(#highlight)" stroke="#F7FAF5" stroke-width="2.5"/>
+    <path d="m128 30 4 18 11 13-2 17 12 10m-30-42 15 2m18-6 13 14-4 15 10 12m-41 1 16-2 13 9m-11-54 1 16m45-17 6 16-7 11 8 13m-21 0-2 16 12 13m30-66 4 20-8 11 8 16m-34 7 3 17 12 10m-49-1 16 6 8 15m51-25 13 2 8 10m-98-39 12-2" stroke="#FBFCF9" stroke-opacity=".9" stroke-width="1.5"/>
+  </g>
+  <circle cx="181" cy="62" r="3.5" fill="#F7D988" stroke="#FFFDF4" stroke-width="2"/>
+  <path d="M184 60 217 48" stroke="#315B45" stroke-linecap="round" stroke-width="1.5"/>
+  <rect x="215" y="37" width="106" height="24" rx="12" fill="#FBFCF9"/>
+  <text x="228" y="53" fill="#315B45" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1">CHIHUAHUA</text>
+</svg>

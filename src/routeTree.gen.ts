@@ -11,10 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CatalogoRouteImport } from './routes/catalogo'
+import { Route as InsectosBeneficosRouteImport } from './routes/insectos-beneficos'
 import { Route as NosotrosRouteImport } from './routes/nosotros'
 import { Route as NutricionRouteImport } from './routes/nutricion'
 import { Route as PlagasRouteImport } from './routes/plagas'
 import { Route as RegenerativoRouteImport } from './routes/regenerativo'
+import { Route as CatalogoMarcaRouteImport } from './routes/catalogo.$marca'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -24,6 +26,11 @@ const IndexRoute = IndexRouteImport.update({
 const CatalogoRoute = CatalogoRouteImport.update({
   id: '/catalogo',
   path: '/catalogo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsectosBeneficosRoute = InsectosBeneficosRouteImport.update({
+  id: '/insectos-beneficos',
+  path: '/insectos-beneficos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NosotrosRoute = NosotrosRouteImport.update({
@@ -46,52 +53,80 @@ const RegenerativoRoute = RegenerativoRouteImport.update({
   path: '/regenerativo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CatalogoMarcaRoute = CatalogoMarcaRouteImport.update({
+  id: '/$marca',
+  path: '/$marca',
+  getParentRoute: () => CatalogoRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/catalogo': typeof CatalogoRoute
+  '/catalogo': typeof CatalogoRouteWithChildren
+  '/insectos-beneficos': typeof InsectosBeneficosRoute
   '/nosotros': typeof NosotrosRoute
   '/nutricion': typeof NutricionRoute
   '/plagas': typeof PlagasRoute
   '/regenerativo': typeof RegenerativoRoute
+  '/catalogo/$marca': typeof CatalogoMarcaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/catalogo': typeof CatalogoRoute
+  '/catalogo': typeof CatalogoRouteWithChildren
+  '/insectos-beneficos': typeof InsectosBeneficosRoute
   '/nosotros': typeof NosotrosRoute
   '/nutricion': typeof NutricionRoute
   '/plagas': typeof PlagasRoute
   '/regenerativo': typeof RegenerativoRoute
+  '/catalogo/$marca': typeof CatalogoMarcaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/catalogo': typeof CatalogoRoute
+  '/catalogo': typeof CatalogoRouteWithChildren
+  '/insectos-beneficos': typeof InsectosBeneficosRoute
   '/nosotros': typeof NosotrosRoute
   '/nutricion': typeof NutricionRoute
   '/plagas': typeof PlagasRoute
   '/regenerativo': typeof RegenerativoRoute
+  '/catalogo/$marca': typeof CatalogoMarcaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/catalogo' | '/nosotros' | '/nutricion' | '/plagas' | '/regenerativo'
-  fileRoutesByTo: FileRoutesByTo
-  to:
-    '/' | '/catalogo' | '/nosotros' | '/nutricion' | '/plagas' | '/regenerativo'
-  id:
-    | '__root__'
     | '/'
     | '/catalogo'
+    | '/insectos-beneficos'
     | '/nosotros'
     | '/nutricion'
     | '/plagas'
     | '/regenerativo'
+    | '/catalogo/$marca'
+  fileRoutesByTo: FileRoutesByTo
+  to:
+    | '/'
+    | '/catalogo'
+    | '/insectos-beneficos'
+    | '/nosotros'
+    | '/nutricion'
+    | '/plagas'
+    | '/regenerativo'
+    | '/catalogo/$marca'
+  id:
+    | '__root__'
+    | '/'
+    | '/catalogo'
+    | '/insectos-beneficos'
+    | '/nosotros'
+    | '/nutricion'
+    | '/plagas'
+    | '/regenerativo'
+    | '/catalogo/$marca'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  CatalogoRoute: typeof CatalogoRoute
+  CatalogoRoute: typeof CatalogoRouteWithChildren
+  InsectosBeneficosRoute: typeof InsectosBeneficosRoute
   NosotrosRoute: typeof NosotrosRoute
   NutricionRoute: typeof NutricionRoute
   PlagasRoute: typeof PlagasRoute
@@ -112,6 +147,13 @@ declare module '@tanstack/react-router' {
       path: '/catalogo'
       fullPath: '/catalogo'
       preLoaderRoute: typeof CatalogoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insectos-beneficos': {
+      id: '/insectos-beneficos'
+      path: '/insectos-beneficos'
+      fullPath: '/insectos-beneficos'
+      preLoaderRoute: typeof InsectosBeneficosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/nosotros': {
@@ -142,12 +184,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegenerativoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/catalogo/$marca': {
+      id: '/catalogo/$marca'
+      path: '/$marca'
+      fullPath: '/catalogo/$marca'
+      preLoaderRoute: typeof CatalogoMarcaRouteImport
+      parentRoute: typeof CatalogoRoute
+    }
   }
 }
 
+interface CatalogoRouteChildren {
+  CatalogoMarcaRoute: typeof CatalogoMarcaRoute
+}
+
+const CatalogoRouteChildren: CatalogoRouteChildren = {
+  CatalogoMarcaRoute: CatalogoMarcaRoute,
+}
+
+const CatalogoRouteWithChildren = CatalogoRoute._addFileChildren(
+  CatalogoRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  CatalogoRoute: CatalogoRoute,
+  CatalogoRoute: CatalogoRouteWithChildren,
+  InsectosBeneficosRoute: InsectosBeneficosRoute,
   NosotrosRoute: NosotrosRoute,
   NutricionRoute: NutricionRoute,
   PlagasRoute: PlagasRoute,

@@ -7,6 +7,7 @@ export const NAV = [
   { to: "/", label: "Inicio" },
   { to: "/nosotros", label: "Nosotros" },
   { to: "/catalogo", label: "Catálogo de productos" },
+  { to: "/insectos-beneficos", label: "Insectos benéficos" },
   { to: "/plagas", label: "Plagas / Enfermedades" },
   { to: "/regenerativo", label: "Regenerativo suelos" },
   { to: "/nutricion", label: "Nutrición / Estimulación" },

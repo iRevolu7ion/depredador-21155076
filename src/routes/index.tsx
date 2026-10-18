@@ -5,7 +5,7 @@ import { NAV, meta } from "@/components/site-chrome";
 import { ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/")({
-  head: () => meta("Depredador — Control biológico para tus cultivos", "Soluciones de control biológico, regeneración de suelos y nutrición vegetal para agricultores en México."),
+  head: () => meta("Depredador — Control biológico para tus cultivos", "Manejo Biológico Integral en un Eco sistema de producción de alimentos"),
   component: Index,
 });
 
