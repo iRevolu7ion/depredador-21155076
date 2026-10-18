@@ -13,6 +13,9 @@ import FoliaG from "@/assets/FoliaG_front-web.webp";
 import CreCRImagen from "@/assets/CreCR_front-web.png";
 import LanZImagen from "@/assets/LanZ_front-web.webp";
 import ProTG from "@/assets/ProTG_front-web.webp";
+import ReIntegraImagen from "@/assets/ReIntegra_front-web.webp";
+import ReIntegraCO2Imagen from "@/assets/ReIntegraCO2 Front.jpeg";
+
 export const marcas = [
   {
     id: "tierra-de-monte",
@@ -191,7 +194,7 @@ export const productosTierraDeMonte: Producto[] = [
     imagen: ProTG,
   },
   {
-    nombre: "Acelera el compostaje de materia orgánica",
+    nombre: "ReIntegra",
     categorias: "Degradadores",
     descripcion:
       "Solución biológica que acelera la degradación de materia orgánica y el proceso de compostaje.",
@@ -200,9 +203,10 @@ export const productosTierraDeMonte: Producto[] = [
       "Reduce la fermentación anaerobia y permite producir composta con nitrógeno biodisponible.",
     ],
     incluye: ["Pseudomonas spp.", "Bacillus spp.", "Streptomyces spp."],
+    imagen: ReIntegraImagen,
   },
   {
-    nombre: "Degradación de sustancias complejas",
+    nombre: "ReIntegra CO2",
     categorias: "Degradadores",
     descripcion:
       "Mezcla microbiana para la degradación de sustancias complejas; el catálogo indica que no requiere fermentación previa.",
@@ -211,6 +215,7 @@ export const productosTierraDeMonte: Producto[] = [
       "Puede reducir la necesidad de aireación mediante volteo y la fermentación anaerobia.",
     ],
     incluye: ["Pseudomonas spp.", "Bacillus spp.", "Streptomyces spp."],
+    imagen: ReIntegraCO2Imagen,
   },
 ];
 

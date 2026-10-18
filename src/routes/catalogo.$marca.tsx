@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { marcas, productosPorMarca } from "./catalogo";
 import { meta, PageHero } from "@/components/site-chrome";
-
+//
 export const Route = createFileRoute("/catalogo/$marca")({
   loader: ({ params }) => {
     const marca = marcas.find((item) => item.slug === params.marca);
@@ -50,8 +50,12 @@ function MarcaCatalogo() {
                           ? `Producto ${producto.nombre}`
                           : `Imagen temporal de ${marca.nombre} para ${producto.nombre}`
                       }
-                      className={`h-full w-full transition-transform group-hover:scale-105 ${
-                        producto.imagen ? "object-cover" : "object-contain p-8"
+                      className={`h-full w-full transition-transform ${
+                        producto.imagen
+                          ? producto.nombre === "ReIntegra CO2"
+                            ? "object-cover group-hover:scale-105"
+                            : "scale-[1.3] object-cover group-hover:scale-[1.35]"
+                          : "object-contain p-8 group-hover:scale-105"
                       }`}
                     />
                   </span>
