@@ -29,7 +29,7 @@ function MarcaCatalogo() {
           <img
             src={marca.logo}
             alt={`Logo de ${marca.nombre}`}
-            className="h-20 w-40 object-contain"
+            className="h-40 w-80 object-contain"
           />
           <h2 className="mt-8 text-2xl font-bold text-card-foreground sm:text-3xl">
             Productos de la línea
@@ -54,7 +54,7 @@ function MarcaCatalogo() {
                         producto.imagen
                           ? producto.nombre === "ReIntegra CO2"
                             ? "object-cover group-hover:scale-105"
-                            : "scale-[1.3] object-cover group-hover:scale-[1.35]"
+                            : "scale-[1.1] object-cover group-hover:scale-[1.35]"
                           : "object-contain p-8 group-hover:scale-105"
                       }`}
                     />

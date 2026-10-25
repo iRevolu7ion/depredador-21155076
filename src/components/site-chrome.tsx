@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Facebook, Instagram, Mail, MapPin, Menu, Phone, X } from "lucide-react";
 import logo from "@/assets/logo-mark.png";
 
 export const NAV = [
@@ -58,20 +58,88 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="bg-primary text-primary-foreground">
-      <div className="mx-auto grid max-w-7xl gap-8 px-6 py-12 md:grid-cols-3">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
+        <div className="sm:col-span-2 lg:col-span-1">
+          <Link to="/" className="inline-flex items-center gap-3" aria-label="Depredador, inicio">
+            <img src={logo} alt="" className="h-11 w-auto" />
+            <span className="flex flex-col leading-none">
+              <span className="text-lg font-extrabold tracking-wide">DEPREDADOR</span>
+              <span className="mt-1 text-[10px] font-bold tracking-[0.2em] opacity-70">
+                CONTROL BIOLÓGICO
+              </span>
+            </span>
+          </Link>
+          <p className="mt-5 max-w-xs text-sm leading-6 opacity-75">
+            Control biológico para una agricultura sana y productiva.
+          </p>
+          <div className="mt-6 flex gap-3">
+            <a
+              href="https://www.instagram.com/depreda2/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram de Depredador (abre en una nueva pestaña)"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-primary-foreground/25 transition-colors hover:border-accent hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <Instagram aria-hidden="true" className="size-5" />
+            </a>
+            <a
+              href="https://www.facebook.com/depredaa2"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Facebook de Depredador (abre en una nueva pestaña)"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-primary-foreground/25 transition-colors hover:border-accent hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <Facebook aria-hidden="true" className="size-5" />
+            </a>
+          </div>
+        </div>
+
         <div>
-          <p className="font-display text-2xl">Depredador</p>
-          <p className="mt-2 text-sm opacity-80">Control biológico para una agricultura sana y productiva.</p>
+          <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-accent">Explora</h2>
+          <nav
+            aria-label="Navegación del pie de página"
+            className="mt-5 flex flex-col items-start gap-3 text-sm"
+          >
+            {NAV.map((n) => (
+              <Link
+                key={n.to}
+                to={n.to}
+                className="opacity-75 transition-opacity hover:opacity-100"
+              >
+                {n.label}
+              </Link>
+            ))}
+          </nav>
         </div>
-        <div className="flex flex-col gap-2 text-sm">
-          {NAV.map((n) => (
-            <Link key={n.to} to={n.to} className="opacity-80 hover:opacity-100">{n.label}</Link>
-          ))}
+
+        <div>
+          <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-accent">Contacto</h2>
+          <address className="mt-5 flex flex-col gap-4 text-sm not-italic">
+            <a
+              href="mailto:contacto@depredador.mx"
+              className="flex items-center gap-3 opacity-75 transition-opacity hover:opacity-100"
+            >
+              <Mail aria-hidden="true" className="size-4 shrink-0 text-accent" />
+              contacto@depredador.mx
+            </a>
+            <a
+              href="tel:+520000000000"
+              className="flex items-center gap-3 opacity-75 transition-opacity hover:opacity-100"
+            >
+              <Phone aria-hidden="true" className="size-4 shrink-0 text-accent" />
+              +52 629 101 9314
+            </a>
+            <p className="flex items-center gap-3 opacity-75">
+              <MapPin aria-hidden="true" className="size-4 shrink-0 text-accent" />
+              Chihuahua, México
+            </p>
+          </address>
         </div>
-        <div className="text-sm opacity-80">
-          <p>contacto@depredador.mx</p>
-          <p>+52 000 000 0000</p>
-          <p>Chihuahua, México</p>
+      </div>
+      <div className="border-t border-primary-foreground/15">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-5 text-xs opacity-65 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Depredador. Todos los derechos reservados.</p>
+          <p>Soluciones biológicas para el campo mexicano.</p>
         </div>
       </div>
     </footer>

@@ -8,6 +8,7 @@ import novedadesDasaLogo from "@/assets/brand-logos/NovedadesDasa-logo.png";
 import vegetalPrimsLogo from "@/assets/brand-logos/VegetalPrims-logo.png";
 import veganicLogo from "@/assets/brand-logos/Veganic-logo.png";
 import grupoAlgamarLogo from "@/assets/brand-logos/AlgaMar-logo.png";
+import bioproductosLogo from "@/assets/bioproducts.png"
 
 const lineas = [
   { name: "TIERRA DE MONTE", subtitle: "Nutrición vegetal", logo: tierraDeMonteLogo },
@@ -15,6 +16,7 @@ const lineas = [
   { name: "VEGETAL PRIMS", subtitle: "Crop protection", logo: vegetalPrimsLogo },
   { name: "VEGANIC", subtitle: "Grow Different", logo: veganicLogo },
   { name: "GRUPO ALGAMAR", subtitle: "Especialidades", logo: grupoAlgamarLogo },
+  {name: "BIOPRODUCTOS AGRICOLAS", subtitle: "SMART AGROECOLOGY", logo: bioproductosLogo},
 ];
 
 const valores = [
@@ -38,6 +40,7 @@ const lineasDetalle = [
   { nombre: "VEGETAL PRIMS", texto: "Protección química de alto desempeño para cada desafío.", logo: vegetalPrimsLogo },
   { nombre: "VEGANIC", texto: "Bioestimulantes que activan el potencial natural de los cultivos.", logo: veganicLogo },
   { nombre: "GRUPO ALGAMAR", texto: "Soluciones especializadas para necesidades específicas.", logo: grupoAlgamarLogo },
+  {name: "BIOPRODUCTOS AGRICOLAS", texto: "Fórmulas de alta eficiencia que garantizan una nutrición precisa y una protección superior para tu inversión.", logo: bioproductosLogo},
 ];
 
 const estrategias = [
@@ -55,10 +58,11 @@ export const Route = createFileRoute("/nosotros")({
       <section
         className="relative overflow-hidden border-b border-border"
         style={{
-          backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.2)), url(${vasoFondo})`,
+          backgroundImage: `linear-gradient(rgba(246, 248, 243, 0.0), rgba(246, 248, 243, 0.1)), url(${chilesFondo})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
+          backgroundAttachment: "fixed",
         }}
       >
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(111,170,83,0.20),_transparent_32%)]" />
@@ -68,7 +72,7 @@ export const Route = createFileRoute("/nosotros")({
               <div className="h-10 w-10 rounded-full bg-primary/20 sm:h-12 sm:w-12 lg:h-16 lg:w-16" />
               <div
                 className="text-[2.5rem] font-black leading-none tracking-[-0.08em] text-[#0f4b39] drop-shadow-[0_2px_0_rgba(255,255,255,0.45)] sm:text-[3.8rem] md:text-[5.5rem] lg:text-[7rem]"
-                style={{ textShadow: "0 2px 0 rgba(255,255,255,0.35), 0 10px 24px rgba(7,31,22,0.20)" }}
+                style={{ textShadow: "0 2px 0 rgba(255,255,255,0.22), 0 10px 24px rgba(7,31,22,0.20)" }}
               >
                 DEPREDADOR
               </div>
@@ -100,7 +104,7 @@ export const Route = createFileRoute("/nosotros")({
       <div
         className="relative"
         style={{
-          backgroundImage: `linear-gradient(rgba(246, 248, 243, 0.1), rgba(246, 248, 243, 0.3)), url(${chilesFondo})`,
+          backgroundImage: `linear-gradient(rgba(246, 248, 243, 0.0), rgba(246, 248, 243, 0.1)), url(${chilesFondo})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
