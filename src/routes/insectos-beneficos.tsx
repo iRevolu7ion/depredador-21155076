@@ -4,10 +4,16 @@ import { ArrowUpRight, Bug, Mail } from "lucide-react";
 import { PageHero, meta } from "@/components/site-chrome";
 import insectosFondo from "@/assets/hero.jpg";
 import cultivoFondo from "@/assets/chiles.jpg";
+import crisopa from "@/assets/crisopaCarnea.jpeg";
+import catarinas from "@/assets/catarinas.jpeg";
+import AvispaParasitoidehuevos from "@/assets/TRICHOGRAMMA-1_opt-min.png";
+import AvispaParasitoide from "@/assets/Spalangia_2019_11_22_1219_Cedara.jpg";
 
 type BeneficialInsect = {
   commonName: string;
   scientificName: string;
+  image: string;
+  imageAlt: string;
   mechanism: string;
   targets: string;
   crops?: string;
@@ -19,6 +25,8 @@ const beneficialInsects = [
   {
     commonName: "Crisopa",
     scientificName: "Chrysoperla carnea",
+    image: crisopa,
+    imageAlt: "Larva de crisopa sobre una hoja",
     mechanism:
       "En su etapa larval, especialmente durante el tercer instar, es un depredador muy activo que localiza a sus presas mediante señales químicas, físicas y visuales.",
     targets:
@@ -37,6 +45,8 @@ const beneficialInsects = [
   {
     commonName: "Catarinas",
     scientificName: "Familia Coccinellidae",
+    image: catarinas,
+    imageAlt: "Catarinas alimentándose de pulgones sobre una hoja",
     mechanism:
       "Tanto las larvas como los adultos buscan activamente y consumen insectos de cuerpo blando en brotes, hojas y tallos.",
     targets:
@@ -48,6 +58,8 @@ const beneficialInsects = [
   {
     commonName: "Avispa parasitoide",
     scientificName: "Spalangia endius",
+    image: AvispaParasitoide,
+    imageAlt: "Avispa parasitoide Spalangia endius",
     mechanism:
       "Microavispa ectoparasitoide que perfora las pupas de mosca y deposita sus huevos. Sus larvas se alimentan de la pupa y ayudan a interrumpir el ciclo de la plaga. La información del producto reporta una efectividad de hasta 90%.",
     targets: "Mosca doméstica, mosca de los establos y mosca de la basura.",
@@ -58,6 +70,8 @@ const beneficialInsects = [
   {
     commonName: "Avispa parasitoide de huevos",
     scientificName: "Trichogramma pretiosum",
+    image: AvispaParasitoidehuevos,
+    imageAlt: "Avispa Trichogramma parasitando un huevo de insecto",
     mechanism:
       "Microavispa que deposita sus huevos dentro de los huevos de la plaga. El desarrollo del parasitoide impide que el embrión huésped complete su ciclo.",
     targets: "Huevos de palomillas y mariposas, incluido el gusano elotero.",
@@ -275,13 +289,23 @@ function BeneficialInsectEstimator() {
                   {recommendations.map(({ insect, reason }) => (
                     <li
                       key={insect.scientificName}
-                      className="rounded-xl border border-border bg-card p-4"
+                      className="flex items-center gap-3 rounded-xl border border-border bg-card p-3"
                     >
-                      <p className="font-semibold text-card-foreground">{insect.commonName}</p>
-                      <p className="mt-0.5 text-sm italic text-muted-foreground">
-                        {insect.scientificName}
-                      </p>
-                      <p className="mt-3 text-sm leading-6 text-muted-foreground">{reason}</p>
+                      <img
+                        src={insect.image}
+                        alt=""
+                        loading="lazy"
+                        width={72}
+                        height={72}
+                        className="size-16 shrink-0 rounded-lg object-cover"
+                      />
+                      <div className="min-w-0">
+                        <p className="font-semibold text-card-foreground">{insect.commonName}</p>
+                        <p className="mt-0.5 text-sm italic text-muted-foreground">
+                          {insect.scientificName}
+                        </p>
+                        <p className="mt-2 text-sm leading-6 text-muted-foreground">{reason}</p>
+                      </div>
                     </li>
                   ))}
                 </ul>
@@ -343,68 +367,86 @@ export const Route = createFileRoute("/insectos-beneficos")({
           {beneficialInsects.map((insect) => (
             <article
               key={insect.scientificName}
-              className="rounded-xl border border-border/80 bg-card/95 p-6 shadow-sm transition-shadow hover:shadow-lg"
+              className="group overflow-hidden rounded-xl border border-border/80 bg-card/95 shadow-sm transition-shadow hover:shadow-lg"
             >
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-                {insect.commonName}
-              </p>
-              <h2 className="mt-2 font-display text-2xl italic text-card-foreground">
-                {insect.scientificName}
-              </h2>
-              <dl className="mt-6 space-y-5">
-                <div>
-                  <dt className="font-semibold text-foreground">Mecanismo de acción</dt>
-                  <dd className="mt-1 text-sm leading-6 text-muted-foreground">
-                    {insect.mechanism}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-semibold text-foreground">Plagas que controla</dt>
-                  <dd className="mt-1 text-sm leading-6 text-muted-foreground">{insect.targets}</dd>
-                </div>
-                {"crops" in insect && insect.crops && (
+              <div className="relative aspect-[16/9] overflow-hidden bg-secondary">
+                <img
+                  src={insect.image}
+                  alt={insect.imageAlt}
+                  loading="lazy"
+                  className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-primary/75 via-transparent to-transparent"
+                />
+                <span className="absolute bottom-4 left-5 rounded-full border border-white/40 bg-primary/80 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm">
+                  {insect.commonName}
+                </span>
+              </div>
+              <div className="p-6">
+                <h2 className="font-display text-2xl italic text-card-foreground">
+                  {insect.scientificName}
+                </h2>
+                <dl className="mt-6 space-y-5">
                   <div>
-                    <dt className="font-semibold text-foreground">Cultivos y áreas de uso</dt>
-                    <dd className="mt-1 text-sm leading-6 text-muted-foreground">{insect.crops}</dd>
+                    <dt className="font-semibold text-foreground">Mecanismo de acción</dt>
+                    <dd className="mt-1 text-sm leading-6 text-muted-foreground">
+                      {insect.mechanism}
+                    </dd>
                   </div>
-                )}
-                {"presentation" in insect && insect.presentation && (
                   <div>
-                    <dt className="font-semibold text-foreground">Presentación comercial</dt>
-                    {Array.isArray(insect.presentation) ? (
-                      <dd>
-                        <ul className="mt-1 list-disc space-y-1 pl-5 text-sm leading-6 text-muted-foreground">
-                          {insect.presentation.map((item) => (
-                            <li key={item}>{item}</li>
-                          ))}
-                        </ul>
-                      </dd>
-                    ) : (
+                    <dt className="font-semibold text-foreground">Plagas que controla</dt>
+                    <dd className="mt-1 text-sm leading-6 text-muted-foreground">
+                      {insect.targets}
+                    </dd>
+                  </div>
+                  {"crops" in insect && insect.crops && (
+                    <div>
+                      <dt className="font-semibold text-foreground">Cultivos y áreas de uso</dt>
                       <dd className="mt-1 text-sm leading-6 text-muted-foreground">
-                        {insect.presentation}
+                        {insect.crops}
                       </dd>
-                    )}
-                  </div>
-                )}
-                {"application" in insect && insect.application && (
-                  <div>
-                    <dt className="font-semibold text-foreground">Aplicación</dt>
-                    {Array.isArray(insect.application) ? (
-                      <dd>
-                        <ul className="mt-1 list-disc space-y-1 pl-5 text-sm leading-6 text-muted-foreground">
-                          {insect.application.map((item) => (
-                            <li key={item}>{item}</li>
-                          ))}
-                        </ul>
-                      </dd>
-                    ) : (
-                      <dd className="mt-1 text-sm leading-6 text-muted-foreground">
-                        {insect.application}
-                      </dd>
-                    )}
-                  </div>
-                )}
-              </dl>
+                    </div>
+                  )}
+                  {"presentation" in insect && insect.presentation && (
+                    <div>
+                      <dt className="font-semibold text-foreground">Presentación comercial</dt>
+                      {Array.isArray(insect.presentation) ? (
+                        <dd>
+                          <ul className="mt-1 list-disc space-y-1 pl-5 text-sm leading-6 text-muted-foreground">
+                            {insect.presentation.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        </dd>
+                      ) : (
+                        <dd className="mt-1 text-sm leading-6 text-muted-foreground">
+                          {insect.presentation}
+                        </dd>
+                      )}
+                    </div>
+                  )}
+                  {"application" in insect && insect.application && (
+                    <div>
+                      <dt className="font-semibold text-foreground">Aplicación</dt>
+                      {Array.isArray(insect.application) ? (
+                        <dd>
+                          <ul className="mt-1 list-disc space-y-1 pl-5 text-sm leading-6 text-muted-foreground">
+                            {insect.application.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        </dd>
+                      ) : (
+                        <dd className="mt-1 text-sm leading-6 text-muted-foreground">
+                          {insect.application}
+                        </dd>
+                      )}
+                    </div>
+                  )}
+                </dl>
+              </div>
             </article>
           ))}
         </div>

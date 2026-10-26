@@ -58,26 +58,26 @@ export const Route = createFileRoute("/nosotros")({
       <section
         className="relative overflow-hidden border-b border-border"
         style={{
-          backgroundImage: `linear-gradient(rgba(246, 248, 243, 0.0), rgba(246, 248, 243, 0.1)), url(${chilesFondo})`,
+          backgroundImage: `linear-gradient(90deg, rgba(10, 36, 25, 0.72) 0%, rgba(10, 36, 25, 0.52) 58%, rgba(10, 36, 25, 0.24) 100%), url(${chilesFondo})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
           backgroundAttachment: "fixed",
         }}
       >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(111,170,83,0.20),_transparent_32%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(111,170,83,0.16),_transparent_34%)]" />
         <div className="relative mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[1.5fr_0.9fr] lg:items-end lg:gap-8 lg:py-16">
           <div className="pt-2">
             <div className="flex items-end gap-3">
-              <div className="h-10 w-10 rounded-full bg-primary/20 sm:h-12 sm:w-12 lg:h-16 lg:w-16" />
+              <div className="h-10 w-10 rounded-full border border-white/50 bg-white/15 shadow-sm backdrop-blur-sm sm:h-12 sm:w-12 lg:h-16 lg:w-16" />
               <div
-                className="text-[2.5rem] font-black leading-none tracking-[-0.08em] text-[#0f4b39] drop-shadow-[0_2px_0_rgba(255,255,255,0.45)] sm:text-[3.8rem] md:text-[5.5rem] lg:text-[7rem]"
-                style={{ textShadow: "0 2px 0 rgba(255,255,255,0.22), 0 10px 24px rgba(7,31,22,0.20)" }}
+                className="text-[2.5rem] font-black leading-none tracking-[-0.08em] text-white drop-shadow-[0_3px_12px_rgba(0,0,0,0.55)] sm:text-[3.8rem] md:text-[5.5rem] lg:text-[7rem]"
+                style={{ textShadow: "0 3px 18px rgba(0,0,0,0.45)" }}
               >
                 DEPREDADOR
               </div>
             </div>
-            <div className="mt-3 max-w-[18rem] border-t-2 border-[#0f4b39]/70 pt-3 text-sm font-bold uppercase tracking-[0.16em] text-[#0f4b39] drop-shadow-[0_1px_0_rgba(255,255,255,0.45)] sm:max-w-none sm:text-base md:text-xl lg:text-2xl">
+            <div className="mt-3 max-w-[18rem] border-t-2 border-accent/90 pt-3 text-sm font-bold uppercase tracking-[0.16em] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] sm:max-w-none sm:text-base md:text-xl lg:text-2xl">
               Manejo Biológico Integral en un ecosistema de producción de alimentos
             </div>
           </div>
@@ -104,22 +104,14 @@ export const Route = createFileRoute("/nosotros")({
       <div
         className="relative"
         style={{
-          backgroundImage: `linear-gradient(rgba(246, 248, 243, 0.0), rgba(246, 248, 243, 0.1)), url(${chilesFondo})`,
+          backgroundImage: `linear-gradient(90deg, rgba(10, 36, 25, 0.72) 0%, rgba(10, 36, 25, 0.52) 58%, rgba(10, 36, 25, 0.24) 100%), url(${chilesFondo})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
           backgroundAttachment: "fixed",
         }}
       >
-      <section
-        className="relative overflow-hidden text-white"
-        style={{
-          backgroundImage: `linear-gradient(rgba(10, 36, 25, 0.1), rgba(10, 36, 25, 0.)), url(${chilesFondo})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-        }}
-      >
+      <section className="relative overflow-hidden text-white">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(255,255,255,0.12),_transparent_55%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(16,185,129,0.18),transparent_40%,rgba(255,255,255,0.06))]" />
 
