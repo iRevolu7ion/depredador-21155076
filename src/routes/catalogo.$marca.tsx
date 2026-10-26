@@ -1,7 +1,28 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useState } from "react";
+import { ArrowUpRight, Check, PackageCheck } from "lucide-react";
 import { marcas, productosPorMarca } from "./catalogo";
 import { meta, PageHero } from "@/components/site-chrome";
-//
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+
+const certificacionesDasa = [
+  { nombre: "bioagricert", detalle: "Certificación de calidad" },
+  { nombre: "COFEPRIS", detalle: "Aprobación sanitaria" },
+  { nombre: "ESR", detalle: "Empresa Socialmente Responsable" },
+];
+
+const certificacionesTierraDeMonte = [
+  { nombre: "Hecho en México", detalle: "Distintivo de origen" },
+  { nombre: "Empresa B", detalle: "Empresa B Certificada" },
+  { nombre: "OMRI Listed", detalle: "For Organic Use" },
+];
+
 export const Route = createFileRoute("/catalogo/$marca")({
   loader: ({ params }) => {
     const marca = marcas.find((item) => item.slug === params.marca);
@@ -21,6 +42,18 @@ export const Route = createFileRoute("/catalogo/$marca")({
 function MarcaCatalogo() {
   const { marca } = Route.useLoaderData();
   const productos = productosPorMarca[marca.slug];
+  const [productoSeleccionado, setProductoSeleccionado] = useState<
+    (typeof productos)[number] | null
+  >(null);
+  const beneficios = productoSeleccionado?.beneficios.filter((item) => item.trim()) ?? [];
+  const incluye = productoSeleccionado?.incluye.filter((item) => item.trim()) ?? [];
+  const certificaciones =
+    marca.slug === "tierrademonte"
+      ? certificacionesTierraDeMonte
+      : marca.slug === "novedadesdasa"
+        ? certificacionesDasa
+        : null;
+
   return (
     <>
       <PageHero eyebrow={marca.categoria} title={marca.nombre} intro={marca.descripcion} />
@@ -31,6 +64,44 @@ function MarcaCatalogo() {
             alt={`Logo de ${marca.nombre}`}
             className="h-40 w-80 object-contain"
           />
+          {certificaciones && (
+            <section
+              aria-labelledby="certificaciones-marca"
+              className="mt-5 rounded-2xl border border-border bg-background/80 px-5 py-7 sm:px-8"
+            >
+              <div className="mx-auto max-w-2xl text-center">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">
+                  Calidad y compromiso
+                </p>
+                <h2
+                  id="certificaciones-marca"
+                  className="mt-2 text-2xl font-bold text-foreground sm:text-3xl"
+                >
+                  Certificaciones y distintivos
+                </h2>
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                  {marca.slug === "tierrademonte"
+                    ? "Distintivos y certificaciones de Tierra de Monte."
+                    : "Novedades Agrícolas DASA presenta estos reconocimientos y respaldos para sus productos y procesos."}
+                </p>
+              </div>
+              <ul className="mx-auto mt-7 grid max-w-5xl grid-cols-2 gap-3 sm:grid-cols-3">
+                {certificaciones.map((certificacion) => (
+                  <li
+                    key={certificacion.nombre}
+                    className="flex min-h-24 flex-col items-center justify-center rounded-xl border border-border bg-card px-3 py-4 text-center shadow-sm"
+                  >
+                    <span className="font-display text-lg font-bold tracking-tight text-primary sm:text-xl">
+                      {certificacion.nombre}
+                    </span>
+                    <span className="mt-1 text-[11px] leading-4 text-muted-foreground">
+                      {certificacion.detalle}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           <h2 className="mt-8 text-2xl font-bold text-card-foreground sm:text-3xl">
             Productos de la línea
           </h2>
@@ -40,9 +111,11 @@ function MarcaCatalogo() {
                 <button
                   type="button"
                   key={producto.nombre}
+                  onClick={() => setProductoSeleccionado(producto)}
+                  aria-haspopup="dialog"
                   className="group min-w-0 overflow-hidden rounded-xl border border-border bg-card text-left shadow-sm transition-all hover:-translate-y-1 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
-                  <span className="flex aspect-[4/5] items-center justify-center overflow-hidden bg-muted">
+                  <span className="flex aspect-[4/5] items-center justify-center overflow-hidden bg-white p-2">
                     <img
                       src={producto.imagen ?? marca.logo}
                       alt={
@@ -50,21 +123,24 @@ function MarcaCatalogo() {
                           ? `Producto ${producto.nombre}`
                           : `Imagen temporal de ${marca.nombre} para ${producto.nombre}`
                       }
-                      className={`h-full w-full transition-transform ${
+                      loading="lazy"
+                      className={`h-full w-full transition-transform duration-300 ${
                         producto.imagen
-                          ? producto.nombre === "ReIntegra CO2"
-                            ? "object-cover group-hover:scale-105"
-                            : "scale-[1.1] object-cover group-hover:scale-[1.35]"
+                          ? "object-contain group-hover:scale-[1.03]"
                           : "object-contain p-8 group-hover:scale-105"
                       }`}
                     />
                   </span>
-                  <span className="block min-h-24 p-4">
-                    <span className="block font-semibold text-card-foreground">
+                  <span className="block h-40 p-4">
+                    <span className="line-clamp-2 h-10 leading-5 font-semibold text-card-foreground">
                       {producto.nombre}
                     </span>
-                    <span className="mt-1 block text-sm leading-5 text-muted-foreground line-clamp-3">
+                    <span className="mt-1 block h-[3.75rem] overflow-hidden text-sm leading-5 text-muted-foreground line-clamp-3">
                       {producto.descripcion}
+                    </span>
+                    <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-primary">
+                      Ver información completa
+                      <ArrowUpRight aria-hidden="true" className="size-3.5" />
                     </span>
                   </span>
                 </button>
@@ -89,6 +165,86 @@ function MarcaCatalogo() {
           </Link>
         </div>
       </main>
+      <Dialog
+        open={productoSeleccionado !== null}
+        onOpenChange={(open) => {
+          if (!open) setProductoSeleccionado(null);
+        }}
+      >
+        {productoSeleccionado && (
+          <DialogContent className="max-h-[90vh] max-w-4xl overflow-y-auto p-0">
+            <div className="grid md:grid-cols-[0.9fr_1.1fr]">
+              <div className="flex min-h-64 items-center justify-center bg-white p-6 sm:min-h-80 md:min-h-full">
+                <img
+                  src={productoSeleccionado.imagen ?? marca.logo}
+                  alt={`Producto ${productoSeleccionado.nombre}`}
+                  className="max-h-80 w-full object-contain md:sticky md:top-0"
+                />
+              </div>
+              <div className="p-6 sm:p-8">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">
+                  {marca.nombre}
+                </p>
+                <DialogHeader className="mt-2 space-y-3 text-left">
+                  <DialogTitle className="pr-8 text-2xl leading-tight text-card-foreground sm:text-3xl">
+                    {productoSeleccionado.nombre}
+                  </DialogTitle>
+                  <span className="inline-flex w-fit rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground">
+                    {productoSeleccionado.categorias}
+                  </span>
+                  <DialogDescription className="text-sm leading-6 text-muted-foreground">
+                    {productoSeleccionado.descripcion}
+                  </DialogDescription>
+                </DialogHeader>
+
+                {beneficios.length > 0 && (
+                  <section className="mt-7">
+                    <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-foreground">
+                      Beneficios
+                    </h3>
+                    <ul className="mt-3 space-y-3">
+                      {beneficios.map((beneficio) => (
+                        <li
+                          key={beneficio}
+                          className="flex gap-2.5 text-sm leading-6 text-muted-foreground"
+                        >
+                          <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-primary" />
+                          <span>{beneficio}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+
+                {incluye.length > 0 && (
+                  <section className="mt-7">
+                    <h3 className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.12em] text-foreground">
+                      <PackageCheck aria-hidden="true" className="size-4 text-primary" />
+                      Incluye
+                    </h3>
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {incluye.map((componente) => (
+                        <li
+                          key={componente}
+                          className="rounded-full border border-border bg-background px-3 py-1.5 text-xs text-muted-foreground"
+                        >
+                          {componente}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+
+                {beneficios.length === 0 && incluye.length === 0 && (
+                  <p className="mt-6 rounded-xl bg-secondary/60 p-4 text-sm leading-6 text-muted-foreground">
+                    Para conocer más detalles de este producto, consulta con nuestro equipo.
+                  </p>
+                )}
+              </div>
+            </div>
+          </DialogContent>
+        )}
+      </Dialog>
     </>
   );
 }
