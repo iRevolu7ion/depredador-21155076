@@ -5,7 +5,6 @@ import novedadesDasaLogo from "@/assets/brand-logos/NovedadesDasa-logo.png";
 import vegetalPrimsLogo from "@/assets/brand-logos/VegetalPrims-logo.png";
 import veganicLogo from "@/assets/brand-logos/Veganic-logo.png";
 import grupoAlgamarLogo from "@/assets/brand-logos/AlgaMar-logo.png";
-import grupoAlgamarLogo2 from "@/assets/AlgaMarlogo.png";
 
 import floreCImagen from "@/assets/FloreC_front-web.webp";
 import ReviBImagen from "@/assets/ReviB_front-web.webp";
@@ -101,7 +100,7 @@ export const marcas = [
     nombre: "Grupo Algamar",
     categoria: "Especialidades agricolas",
     descripcion: "Soluciones especializadas para distintas necesidades del campo.",
-    logo: grupoAlgamarLogo2,
+    logo: grupoAlgamarLogo,
   },
   {
     id: "bioproductos",
