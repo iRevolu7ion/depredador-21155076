@@ -62,7 +62,7 @@ export const Route = createFileRoute("/nosotros")({
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
-          backgroundAttachment: "fixed",
+          backgroundAttachment: "scroll",
         }}
       >
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(111,170,83,0.16),_transparent_34%)]" />
@@ -71,13 +71,13 @@ export const Route = createFileRoute("/nosotros")({
             <div className="flex items-end gap-3">
               <div className="h-10 w-10 rounded-full border border-white/50 bg-white/15 shadow-sm backdrop-blur-sm sm:h-12 sm:w-12 lg:h-16 lg:w-16" />
               <div
-                className="text-[2.5rem] font-black leading-none tracking-[-0.08em] text-white drop-shadow-[0_3px_12px_rgba(0,0,0,0.55)] sm:text-[3.8rem] md:text-[5.5rem] lg:text-[7rem]"
+                className="text-[2.2rem] font-black leading-none tracking-[-0.08em] text-white drop-shadow-[0_3px_12px_rgba(0,0,0,0.55)] sm:text-[3.4rem] md:text-[5.5rem] lg:text-[7rem]"
                 style={{ textShadow: "0 3px 18px rgba(0,0,0,0.45)" }}
               >
                 DEPREDADOR
               </div>
             </div>
-            <div className="mt-3 max-w-[18rem] border-t-2 border-accent/90 pt-3 text-sm font-bold uppercase tracking-[0.16em] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] sm:max-w-none sm:text-base md:text-xl lg:text-2xl">
+            <div className="mt-3 max-w-[18rem] border-t-2 border-accent/90 pt-3 text-xs font-bold uppercase tracking-[0.16em] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] sm:max-w-none sm:text-base md:text-xl lg:text-2xl">
               Manejo Biológico Integral en un ecosistema de producción de alimentos
             </div>
           </div>
@@ -108,7 +108,7 @@ export const Route = createFileRoute("/nosotros")({
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
-          backgroundAttachment: "fixed",
+          backgroundAttachment: "scroll",
         }}
       >
       <section className="relative overflow-hidden text-white">
@@ -153,7 +153,7 @@ export const Route = createFileRoute("/nosotros")({
               </p>
             </div>
 
-            <div className="mt-6 grid gap-4 grid-cols-2 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="mt-6 grid gap-4 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
               {lineas.map((linea) => (
                 <div
                   key={linea.name}

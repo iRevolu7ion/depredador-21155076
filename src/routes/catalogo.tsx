@@ -5,6 +5,8 @@ import novedadesDasaLogo from "@/assets/brand-logos/NovedadesDasa-logo.png";
 import vegetalPrimsLogo from "@/assets/brand-logos/VegetalPrims-logo.png";
 import veganicLogo from "@/assets/brand-logos/Veganic-logo.png";
 import grupoAlgamarLogo from "@/assets/brand-logos/AlgaMar-logo.png";
+import grupoAlgamarLogo2 from "@/assets/AlgaMarlogo.png";
+
 import floreCImagen from "@/assets/FloreC_front-web.webp";
 import ReviBImagen from "@/assets/ReviB_front-web.webp";
 import ReFuerzaImagen from "@/assets/Refuerza_front-web.webp";
@@ -99,7 +101,7 @@ export const marcas = [
     nombre: "Grupo Algamar",
     categoria: "Especialidades agricolas",
     descripcion: "Soluciones especializadas para distintas necesidades del campo.",
-    logo: grupoAlgamarLogo,
+    logo: grupoAlgamarLogo2,
   },
   {
     id: "bioproductos",
@@ -440,6 +442,25 @@ export const productosVeganic: Producto[] = [
       "Fósforo (P₂O₅) 77.49% p/v",
       "Fertilizante inorgánico líquido",
       "N. registro Cofepris RSCO-360/VII/25",
+    ],
+    imagen: vitageaPImagen,
+  },
+  {
+    nombre: "Vitagea® K",
+    categorias: "Nutrición · Fertilizante inorgánico líquido",
+    descripcion:
+      "Solución potásica líquida de alta concentración, diseñada para acompañar etapas de crecimiento activo. Su aporte de K₂O contribuye al desarrollo de raíces, al equilibrio hídrico de la planta y a una respuesta vegetativa más uniforme.",
+    beneficios: [
+      "Aporta potasio para reforzar la nutrición del cultivo.",
+      "Contribuye al desarrollo de raíces y al equilibrio hídrico.",
+      "Apoya la respuesta vegetativa y la uniformidad del crecimiento.",
+      "Facilita el transporte de azúcares y el crecimiento de tejidos.",
+    ],
+    incluye: [
+      "Potasio (K₂O) 54.07% p/v",
+      "Fertilizante inorgánico líquido",
+      "N. registro Cofepris RSCO-307/VII/25",
+      "Tecnología NeoDuo®",
     ],
     imagen: vitageaPImagen,
   },

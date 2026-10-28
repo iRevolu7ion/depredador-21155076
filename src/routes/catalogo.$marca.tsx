@@ -77,11 +77,19 @@ function MarcaCatalogo() {
       <PageHero eyebrow={marca.categoria} title={marca.nombre} intro={marca.descripcion} />
       <main className="mx-auto max-w-7xl px-6 py-10">
         <div className="rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
-          <img
-            src={marca.logo}
-            alt={`Logo de ${marca.nombre}`}
-            className="h-40 w-80 object-contain"
-          />
+          <div
+            className={
+              marca.slug === "grupoalgamar"
+                ? "flex w-full max-w-[440px] items-center justify-center rounded-2xl bg-[#123a3a] p-5 shadow-sm sm:p-7"
+                : "flex w-full max-w-[440px] items-center justify-center rounded-2xl border border-border bg-background/80 p-5 shadow-sm sm:p-7"
+            }
+          >
+            <img
+              src={marca.logo}
+              alt={`Logo de ${marca.nombre}`}
+              className="h-28 w-full max-w-[360px] object-contain sm:h-36 lg:h-40"
+            />
+          </div>
           {certificaciones && (
             <section
               aria-labelledby="certificaciones-marca"
