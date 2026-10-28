@@ -1154,20 +1154,51 @@ export const Route = createFileRoute("/catalogo")({
         aria-label="Marcas del catálogo"
         className="mx-auto grid max-w-7xl gap-4 px-6 py-10 sm:grid-cols-2 lg:grid-cols-3"
       >
-        {marcas.map((marca) => (
-          <Link
-            key={marca.id}
-            to="/catalogo/$marca"
-            params={{ marca: marca.slug }}
-            className="flex min-h-24 items-center gap-4 rounded-xl border border-border bg-card p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          >
-            <img src={marca.logo} alt="" className="h-14 w-24 shrink-0 object-contain" />
-            <span>
-              <span className="block font-bold text-card-foreground">{marca.nombre}</span>
-              <span className="mt-1 block text-sm text-muted-foreground">{marca.categoria}</span>
-            </span>
-          </Link>
-        ))}
+        {marcas.map((marca) => {
+          const isGrupoAlgamar = marca.slug === "grupoalgamar";
+
+          return (
+            <Link
+              key={marca.id}
+              to="/catalogo/$marca"
+              params={{ marca: marca.slug }}
+              className={
+                isGrupoAlgamar
+                  ? "flex min-h-[120px] items-center gap-4 rounded-[26px] bg-[#123a3a] p-3 shadow-sm transition hover:-translate-y-1 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:p-4"
+                  : "flex min-h-24 items-center gap-4 rounded-xl border border-border bg-card p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              }
+            >
+              <span
+                className={
+                  isGrupoAlgamar
+                    ? "flex h-20 w-48 shrink-0 items-center justify-center sm:h-24 sm:w-56"
+                    : "flex h-14 w-24 shrink-0 items-center justify-center"
+                }
+              >
+                <img
+                  src={marca.logo}
+                  alt=""
+                  className={
+                    isGrupoAlgamar
+                      ? "h-full w-full object-contain"
+                      : "h-full w-full object-contain"
+                  }
+                />
+              </span>
+              <span className={isGrupoAlgamar ? "flex min-w-0 flex-1 items-center" : ""}>
+                <span
+                  className={
+                    isGrupoAlgamar
+                      ? "block font-bold text-white"
+                      : "block font-bold text-card-foreground"
+                  }
+                >
+                  {marca.nombre}
+                </span>
+              </span>
+            </Link>
+          );
+        })}
       </nav>
       <Outlet />
       <div className="mx-auto max-w-7xl px-6 pb-16">
