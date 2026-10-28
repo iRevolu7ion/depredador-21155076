@@ -8,7 +8,6 @@ export const NAV = [
   { to: "/nosotros", label: "Nosotros" },
   { to: "/catalogo", label: "Catálogo de productos" },
   { to: "/insectos-beneficos", label: "Insectos benéficos" },
-  { to: "/plagas", label: "Plagas / Enfermedades" },
   { to: "/regenerativo", label: "Regenerativo suelos" },
   { to: "/nutricion", label: "Nutrición / Estimulación" },
 ] as const;
@@ -17,12 +16,14 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <Link to="/" className="flex items-center gap-3">
-          <img src={logo} alt="Depredador" className="h-10 w-auto" />
-          <span className="flex flex-col leading-none">
-            <span className="text-lg font-extrabold tracking-wide text-foreground">DEPREDADOR</span>
-            <span className="text-[10px] font-bold tracking-[0.2em] text-muted-foreground">CONTROL BIOLÓGICO</span>
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 sm:py-4">
+        <Link to="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
+          <img src={logo} alt="Depredador" className="h-8 w-auto sm:h-10" />
+          <span className="flex min-w-0 flex-col leading-none">
+            <span className="text-sm font-extrabold tracking-wide text-foreground sm:text-lg">DEPREDADOR</span>
+            <span className="text-[8px] font-bold tracking-[0.18em] text-muted-foreground sm:text-[10px]">
+              CONTROL BIOLÓGICO
+            </span>
           </span>
         </Link>
         <nav className="hidden gap-6 lg:flex">
@@ -149,10 +150,16 @@ export function SiteFooter() {
 export function PageHero({ eyebrow, title, intro }: { eyebrow: string; title: string; intro: string }) {
   return (
     <section className="border-b border-border bg-secondary">
-      <div className="mx-auto max-w-7xl px-6 py-20">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">{eyebrow}</p>
-        <h1 className="mt-4 max-w-3xl text-5xl text-foreground md:text-6xl">{title}</h1>
-        <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{intro}</p>
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 md:py-20">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary sm:text-xs">
+          {eyebrow}
+        </p>
+        <h1 className="mt-4 max-w-3xl text-4xl leading-tight text-foreground sm:text-5xl md:text-6xl">
+          {title}
+        </h1>
+        <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
+          {intro}
+        </p>
       </div>
     </section>
   );

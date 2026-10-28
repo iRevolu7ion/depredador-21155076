@@ -2,6 +2,58 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight, Leaf, Sprout, Wind } from "lucide-react";
 import { meta } from "@/components/site-chrome";
 import sueloFondo from "@/assets/suelo.jpg";
+import huertoProductos from "@/assets/WhatsApp Image 2026-10-27 at 23.33.50.jpeg";
+import productosEnCampo from "@/assets/WhatsApp Image 2026-10-26 at 23.33.50.jpeg";
+import productosEnSurco from "@/assets/WhatsApp Image 2026-10-27 at 23.33.21.jpeg";
+import kalanEnCultivo from "@/assets/WhatsApp Image 2026-10-25 at 23.33.50.jpeg";
+import kalanEnParcela from "@/assets/WhatsApp Image 2026-10-27 at 23.33.24.jpeg";
+import asesoriaEnHuerto from "@/assets/WhatsApp Image 2026-10-27 at 23.31.21.jpeg";
+import diagnosticoEnCampo from "@/assets/WhatsApp Image 2026-10-27 at 22.27.37.jpeg";
+
+const fotosCampo = [
+  {
+    src: huertoProductos,
+    alt: "Productos biológicos para el suelo dispuestos en un huerto",
+    descripcion: "Un sistema regenerativo en un huerto establecido",
+    proporciones: "aspect-[4/3]",
+  },
+  {
+    src: productosEnCampo,
+    alt: "Productos Kalan, ReFuerza y Onstar Root en una parcela de cultivo",
+    descripcion: "Herramientas biológicas en campo",
+    proporciones: "aspect-[3/4]",
+  },
+  {
+    src: productosEnSurco,
+    alt: "Productos para el cultivo colocados junto a un surco",
+    descripcion: "Acompañamiento del cultivo desde el surco",
+    proporciones: "aspect-[4/3]",
+  },
+  {
+    src: kalanEnCultivo,
+    alt: "Envase de Kalan en medio de hileras de cultivo",
+    descripcion: "Kalan aplicado en una parcela productiva",
+    proporciones: "aspect-[3/4]",
+  },
+  {
+    src: kalanEnParcela,
+    alt: "Kalan y productos biológicos en una parcela de cultivo",
+    descripcion: "Soluciones para distintas etapas del cultivo",
+    proporciones: "aspect-[4/3]",
+  },
+  {
+    src: asesoriaEnHuerto,
+    alt: "Asesor técnico mostrando productos biológicos en un huerto",
+    descripcion: "Asesoría técnica en el huerto",
+    proporciones: "aspect-[3/4]",
+  },
+  {
+    src: diagnosticoEnCampo,
+    alt: "Equipo técnico revisando el suelo en un cultivo protegido",
+    descripcion: "Observación del suelo y sus condiciones en campo",
+    proporciones: "aspect-[4/3]",
+  },
+];
 
 const etapas = [
   {
@@ -170,6 +222,41 @@ export const Route = createFileRoute("/regenerativo")({
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section aria-labelledby="fotos-campo-titulo" className="bg-background px-6 py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
+              El sistema en campo
+            </p>
+            <h2 id="fotos-campo-titulo" className="mt-3 text-3xl text-foreground sm:text-4xl">
+              Regeneración que se construye en cada cultivo
+            </h2>
+            <p className="mt-4 leading-7 text-muted-foreground">
+              Conoce algunos de los cultivos, productos y recorridos técnicos que forman parte de
+              este trabajo.
+            </p>
+          </div>
+          <div className="mt-10 columns-1 gap-4 sm:columns-2 lg:columns-3">
+            {fotosCampo.map(({ src, alt, descripcion, proporciones }) => (
+              <figure
+                key={src}
+                className="mb-4 break-inside-avoid overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
+              >
+                <img
+                  src={src}
+                  alt={alt}
+                  loading="lazy"
+                  className={`w-full object-cover ${proporciones}`}
+                />
+                <figcaption className="px-5 py-4 text-sm font-medium leading-6 text-card-foreground">
+                  {descripcion}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 

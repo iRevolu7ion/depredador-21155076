@@ -20,6 +20,11 @@ import BidaImagen from "@/assets/BIDA.webp";
 import nutripelImagen from "@/assets/NutriPel.webp";
 import KalanImagen from "@/assets/Kalan.webp";
 import VitagiaN from "@/assets/silueta_N_vitagea.png.webp";
+import vitageaNImagen from "@/assets/vitagea-n.jpeg";
+import vitageaPImagen from "@/assets/vitagea-p.jpeg";
+import mimostarVeganicImagen from "@/assets/mimostar-prod.jpeg";
+import seaweedImagen from "@/assets/seaweed-300x375.png";
+import seawelizerImagen from "@/assets/seawelizer-300x375.png";
 import OnstarRootImagen from "@/assets/onstarroot.webp";
 import MaxtrolImagen from "@/assets/maxtrol.webp";
 import BoltraxImagen from "@/assets/boltrax.webp";
@@ -400,198 +405,101 @@ export const productosNovedadesDasa: Producto[] = [
     imagen: KalanImagen,
   },
   ];
-  export const productosVeganic: Producto[] = [
+export const productosVeganic: Producto[] = [
   {
-    nombre: "Vitagia N   ",
-    categorias: "Manejo integral de plagas y enfermedades · Bio-estimulantes",
+    nombre: "Vitagea® N",
+    categorias: "Nutrición · Fertilizante inorgánico líquido",
     descripcion:
-      "Solución de nitrógeno líquido con tecnología NeoDuo® , desarrollada para mejorar la eficiencia fisiológica del nitrógeno en la planta. Favorece su integración metabólica y su conversión en glutamato, aminoácidos y proteínas, reduciendo el coste energético de su asimilación.",
+      "Solución líquida nitrogenada con tecnología NeoDuo®, desarrollada para mejorar la eficiencia fisiológica del nitrógeno dentro de la planta. Favorece su integración metabólica y su conversión en glutamato, aminoácidos y proteínas, reduciendo el gasto energético asociado a la asimilación.",
     beneficios: [
-      "Estimula el vigor de la planta y puede contribuir al rendimiento y calidad de la producción.",
-      "Favorece el aprovechamiento de nutrientes y mejora la estructura del suelo.",
+      "Aporta nitrógeno para cubrir deficiencias nutricionales.",
+      "Optimiza la eficiencia fisiológica del nitrógeno en la planta.",
+      "Favorece el desarrollo, crecimiento y vigor del cultivo.",
+      "Mejora la respuesta vegetativa y la productividad del cultivo.",
     ],
     incluye: [
-      "",
-      "",
-      "",
-      " ",
-      " ",
-      " ",
+      "Nitrógeno total 42.24% p/v",
+      "Fertilizante inorgánico líquido",
+      "N. registro Cofepris RSCO-546/XI/25",
+      "Tecnología NeoDuo®",
     ],
-    imagen: VitagiaN,
+    imagen: vitageaNImagen,
   },
   {
-    nombre: "Ámbar: Bio Regenerador Concentrado de Ácidos Fúlvicos",
-    categorias: "Manejo integral de plagas y enfermedades · Bio-estimulantes",
+    nombre: "Vitagea® P",
+    categorias: "Nutrición · Fertilizante inorgánico líquido",
     descripcion:
-      "Ámbar es un producto concentrado de ácidos fúlvicos derivados de la leonardita, diseñado para mejorar las reacciones bioquímicas en el suelo de manera natural y estimular los procesos metabólicos en las plantas. Este bio regenerador no solo fortalece la salud de las plantas, sino que también optimiza la absorción de nutrientes, incrementando la eficiencia en aplicaciones foliares y la resistencia de las plantas a condiciones adversas.",
+      "Insumo de nutrición vegetal líquido con fósforo, formulado para acompañar etapas clave del cultivo. Favorece el desarrollo de raíces, mejora el crecimiento de la planta y ayuda a cubrir deficiencias nutricionales asociadas a este elemento.",
     beneficios: [
-      "Estimula el vigor de la planta y puede contribuir al rendimiento y calidad de la producción.",
-      "Favorece el aprovechamiento de nutrientes y mejora la estructura del suelo.",
+      "Favorece el desarrollo radicular y el crecimiento vegetativo.",
+      "Aporta fósforo para cubrir deficiencias nutricionales en etapas clave.",
+      "Mejora la disponibilidad y absorción del nutriente en la planta.",
+      "Apoya un desarrollo más equilibrado del cultivo.",
     ],
     incluye: [
-      "",
-      "",
-      "",
-      " ",
-      " ",
-      " ",
+      "Fósforo (P₂O₅) 77.49% p/v",
+      "Fertilizante inorgánico líquido",
+      "N. registro Cofepris RSCO-360/VII/25",
     ],
-    imagen: GaiusImagen,
+    imagen: vitageaPImagen,
   },
   {
-    nombre: "Vitagia P",
-    categorias: "Manejo integral de plagas y enfermedades · Bio-estimulantes",
+    nombre: "Pluvigea® Mimostar",
+    categorias: "Biofungicida · PPP · Control de hongos",
     descripcion:
-      "Bida es un biofertilizante orgánico complejo granulado único en México, diseñado para proporcionar una nutrición completa a tus cultivos. Este producto combina elementos macro y micronutrientes, calcio, materia orgánica, sustancias húmicas, y una alta concentración de microorganismos benéficos que mejoran la salud del suelo y protegen tus plantas contra plagas y enfermedades.",
+      "Solución vegetal formulada con extracto de Mimosa tenuiflora, indicada para el manejo de hongos de suelo, pudriciones foliares y enfermedades como Botrytis, cenicilla y antracnosis. Actúa sin residuos y encaja en programas de manejo sustentable.",
     beneficios: [
-      "Estimula el vigor de la planta y puede contribuir al rendimiento y calidad de la producción.",
-      "Favorece el aprovechamiento de nutrientes y mejora la estructura del suelo.",
+      "Combina acción preventiva y curativa.",
+      "Ayuda a controlar hongos de suelo y pudriciones foliares.",
+      "Activa defensas naturales de la planta.",
+      "Perfil sin residuos y compatible con programas sustentables.",
     ],
     incluye: [
-      "",
-      "",
-      "",
-      " ",
-      " ",
-      " ",
+      "Extracto de Mimosa tenuiflora 80%",
+      "Líquido soluble (SL)",
+      "N. registro Cofepris RSCO-FUNG-0350M-X0008-052-080",
     ],
-    imagen: BidaImagen,
+    imagen: mimostarVeganicImagen,
+  },
+];
+export const productosGrupoAlgamar: Producto[] = [
+  {
+    nombre: "SEAWEED",
+    categorias: "Bioestimulante · Nutriente orgánico",
+    descripcion:
+      "Seaweed® es un extracto concentrado obtenido del alga gigante Macrocystis pyrifera, recolectada en las aguas dulces y frías del Océano Pacífico. Actúa como fuente de nutrientes macro y microquelados, aminoácidos y oligosacáridos naturales que favorecen el crecimiento, la floración y la resistencia del cultivo ante estrés, plagas y enfermedades.",
+    beneficios: [
+      "Aumenta el desarrollo, crecimiento y vigor de la planta.",
+      "Reduce daño por heladas, plagas y estrés hídrico.",
+      "Favorece floración, fructificación y calidad del fruto.",
+      "Mejora el rendimiento de los cultivos.",
+    ],
+    incluye: [
+      "Macrocystis pyrifera (alga marina)",
+      "Nutrientes macro y microquelados",
+      "Aminoácidos",
+      "Oligosacáridos",
+      "Elicitores naturales como laminaria y otros compuestos bioactivos",
+    ],
+    imagen: seaweedImagen,
   },
   {
-    nombre: "Vitagia K",
-    categorias: "Manejo integral de plagas y enfermedades · Bio-estimulantes",
+    nombre: "SEAWELIZER",
+    categorias: "Fertilizante orgánico · Bioestimulante",
     descripcion:
-      "Nutripel es un fertilizante orgánico peletizado que destaca por su lenta liberación y rápida acción, diseñado específicamente para mejorar la salud del suelo y aumentar la productividad de los cultivos. Este fertilizante es único en su tipo, desarrollado tras años de investigación y avances tecnológicos, lo que lo convierte en un mejorador de suelos incomparable a nivel mundial. Con una alta concentración de microorganismos benéficos y nutrientes esenciales, Nutripel proporciona a los cultivos la nutrición necesaria para lograr mejores rendimientos y una calidad superior en las cosechas.",
+      "Seawelizer® es un fertilizante orgánico a base de pescado potenciado con extracto de algas marinas. Combina los beneficios de un bioestimulante con los de un fertilizante convencional, aportando nutrición y estimulación vegetal de forma integral.",
     beneficios: [
-      "Estimula el vigor de la planta y puede contribuir al rendimiento y calidad de la producción.",
-      "Favorece el aprovechamiento de nutrientes y mejora la estructura del suelo.",
+      "Hecho a base de pescado.",
+      "Potenciado con extracto de algas marinas.",
+      "Funciona como bioestimulante y fertilizante.",
+      "Aporta beneficios de crecimiento y vigor al cultivo.",
     ],
     incluye: [
-      "",
-      "",
-      "",
-      " ",
-      " ",
-      " ",
+      "Fertilizante orgánico a base de pescado",
+      "Extracto de algas marinas",
+      "Compuestos bioestimulantes naturales",
     ],
-    imagen: nutripelImagen,
-  },
-  {
-    nombre: "Mimostar",
-    categorias: "Manejo integral de plagas y enfermedades · Bio-estimulantes",
-    descripcion:
-      "Kalan es un bioacondicionador de suelos que actúa como una fuente de materia orgánica instantánea, revitalizando los cultivos gracias a su alta concentración de ácidos húmicos y fúlvicos estabilizados. Enriquecido con una amplia gama de microorganismos benéficos, Kalan está diseñado para mejorar el rendimiento y la calidad de tus cultivos, al mismo tiempo que fomenta la salud del suelo a largo plazo.",
-    beneficios: [
-      "Estimula el vigor de la planta y puede contribuir al rendimiento y calidad de la producción.",
-      "Favorece el aprovechamiento de nutrientes y mejora la estructura del suelo.",
-    ],
-    incluye: [
-      "",
-      "",
-      "",
-      " ",
-      " ",
-      " ",
-    ],
-    imagen:KalanImagen,
-  },
-  ];
-  export const productosGrupoAlgamar: Producto[] = [
-  {
-    nombre: "Gaius: Bio Regenerador Orgánico",
-    categorias: "Manejo integral de plagas y enfermedades · Bio-estimulantes",
-    descripcion:
-      "Solución de nitrógeno líquido con tecnología NeoDuo® , desarrollada para mejorar la eficiencia fisiológica del nitrógeno en la planta. Favorece su integración metabólica y su conversión en glutamato, aminoácidos y proteínas, reduciendo el coste energético de su asimilación.",
-    beneficios: [
-      "Estimula el vigor de la planta y puede contribuir al rendimiento y calidad de la producción.",
-      "Favorece el aprovechamiento de nutrientes y mejora la estructura del suelo.",
-    ],
-    incluye: [
-      "",
-      "",
-      "",
-      " ",
-      " ",
-      " ",
-    ],
-    imagen: VitagiaN,
-  },
-  {
-    nombre: "Ámbar: Bio Regenerador Concentrado de Ácidos Fúlvicos",
-    categorias: "Manejo integral de plagas y enfermedades · Bio-estimulantes",
-    descripcion:
-      "Ámbar es un producto concentrado de ácidos fúlvicos derivados de la leonardita, diseñado para mejorar las reacciones bioquímicas en el suelo de manera natural y estimular los procesos metabólicos en las plantas. Este bio regenerador no solo fortalece la salud de las plantas, sino que también optimiza la absorción de nutrientes, incrementando la eficiencia en aplicaciones foliares y la resistencia de las plantas a condiciones adversas.",
-    beneficios: [
-      "Estimula el vigor de la planta y puede contribuir al rendimiento y calidad de la producción.",
-      "Favorece el aprovechamiento de nutrientes y mejora la estructura del suelo.",
-    ],
-    incluye: [
-      "",
-      "",
-      "",
-      " ",
-      " ",
-      " ",
-    ],
-    imagen: GaiusImagen,
-  },
-  {
-    nombre: "Bida: Una inversión Inteligente",
-    categorias: "Manejo integral de plagas y enfermedades · Bio-estimulantes",
-    descripcion:
-      "Bida es un biofertilizante orgánico complejo granulado único en México, diseñado para proporcionar una nutrición completa a tus cultivos. Este producto combina elementos macro y micronutrientes, calcio, materia orgánica, sustancias húmicas, y una alta concentración de microorganismos benéficos que mejoran la salud del suelo y protegen tus plantas contra plagas y enfermedades.",
-    beneficios: [
-      "Estimula el vigor de la planta y puede contribuir al rendimiento y calidad de la producción.",
-      "Favorece el aprovechamiento de nutrientes y mejora la estructura del suelo.",
-    ],
-    incluye: [
-      "",
-      "",
-      "",
-      " ",
-      " ",
-      " ",
-    ],
-    imagen: BidaImagen,
-  },
-  {
-    nombre: "Nutripel: Fertilizante Orgánico Peletizado",
-    categorias: "Manejo integral de plagas y enfermedades · Bio-estimulantes",
-    descripcion:
-      "Nutripel es un fertilizante orgánico peletizado que destaca por su lenta liberación y rápida acción, diseñado específicamente para mejorar la salud del suelo y aumentar la productividad de los cultivos. Este fertilizante es único en su tipo, desarrollado tras años de investigación y avances tecnológicos, lo que lo convierte en un mejorador de suelos incomparable a nivel mundial. Con una alta concentración de microorganismos benéficos y nutrientes esenciales, Nutripel proporciona a los cultivos la nutrición necesaria para lograr mejores rendimientos y una calidad superior en las cosechas.",
-    beneficios: [
-      "Estimula el vigor de la planta y puede contribuir al rendimiento y calidad de la producción.",
-      "Favorece el aprovechamiento de nutrientes y mejora la estructura del suelo.",
-    ],
-    incluye: [
-      "",
-      "",
-      "",
-      " ",
-      " ",
-      " ",
-    ],
-    imagen: nutripelImagen,
-  },
-  {
-    nombre: "Kalan: Bioregenerador Liquido",
-    categorias: "Manejo integral de plagas y enfermedades · Bio-estimulantes",
-    descripcion:
-      "Kalan es un bioacondicionador de suelos que actúa como una fuente de materia orgánica instantánea, revitalizando los cultivos gracias a su alta concentración de ácidos húmicos y fúlvicos estabilizados. Enriquecido con una amplia gama de microorganismos benéficos, Kalan está diseñado para mejorar el rendimiento y la calidad de tus cultivos, al mismo tiempo que fomenta la salud del suelo a largo plazo.",
-    beneficios: [
-      "Estimula el vigor de la planta y puede contribuir al rendimiento y calidad de la producción.",
-      "Favorece el aprovechamiento de nutrientes y mejora la estructura del suelo.",
-    ],
-    incluye: [
-      "",
-      "",
-      "",
-      " ",
-      " ",
-      " ",
-    ],
-    imagen:KalanImagen,
+    imagen: seawelizerImagen,
   },
   ];
 export const productosVegetalPrims: Producto[] = [
@@ -1063,158 +971,140 @@ export const productosVegetalPrims: Producto[] = [
   export const productosBioProductos: Producto[] = [
   {
     nombre: "ZEN-CHRYS",
-    categorias: "BIOPLAGICIDAS",
+    categorias: "Insecticida y acaricida orgánico",
     descripcion:
-      "Insecticida y acaricida orgánico hecho a base de extractos y piretrinas naturales, actúa por contacto e ingestión.",
+      "Insecticida y acaricida orgánico formulado con piretrinas naturales que actúa por contacto e ingestión para controlar insectos y ácaros en cultivos agrícolas.",
     beneficios: [
-      "Estimula el vigor de la planta y puede contribuir al rendimiento y calidad de la producción.",
-      "Favorece el aprovechamiento de nutrientes y mejora la estructura del suelo.",
+      "Actúa por contacto e ingestión.",
+      "No genera resistencia en la plaga.",
+      "Ayuda a remover residuos de pesticidas químicos de follaje y frutos.",
     ],
     incluye: [
-      "",
-      "",
-      "",
-      " ",
-      " ",
-      " ",
+      "Piretrinas naturales (2.5%)",
+      "Acondicionadores y diluyentes (97.5%)",
     ],
     imagen: zenchrys,
   },
   {
     nombre: "ZEN-CAN",
-    categorias: "BIOPLAGICIDAS",
+    categorias: "Repelente agrícola",
     descripcion:
-      "Repelente agrícola a base de extracto de canela, actúa de forma natural contra la reducción de insectos de cuerpo blando y otras plagas como mosca blanca. También es útil en el control de nematodos.",
+      "Repelente agrícola a base de extracto de canela, que actúa de forma natural contra insectos de cuerpo blando, mosca blanca y otros insectos susceptibles de reducir rendimiento y calidad del cultivo.",
     beneficios: [
-      "Estimula el vigor de la planta y puede contribuir al rendimiento y calidad de la producción.",
-      "Favorece el aprovechamiento de nutrientes y mejora la estructura del suelo.",
+      "Repelente natural de origen vegetal.",
+      "Controla insectos de cuerpo blando y mosca blanca.",
+      "Útil para el manejo integrado de nematodos y plagas de difícil control.",
     ],
     incluye: [
-      "",
-      "",
-      "",
-      " ",
-      " ",
-      " ",
+      "Extracto de canela (25%)",
+      "Acondicionadores y diluyentes (75%)",
     ],
     imagen: zencan,
   },
   {
     nombre: "ZEN-SPIDER",
-    categorias: "BIOPLAGICIDAS",
+    categorias: "Insecticida-repelente-acaricida",
     descripcion:
-      "ZEN-SPIDER es un producto Insecticida-Repelente-Acaricida de amplio espectro de acción y de origen orgánico, basado en un importante grupo de componentes derivados de extractos vegetales y aceites esenciales, provenientes de plantas cultivadas, silvestres, tropicales y del desierto; un aceite de origen marino, diatomáceas y compuestos azufrados, los cuales proveen a los cultivos protección contra un amplio espectro de plagas que causan bajas potenciales en sus rendimientos.",
+      "Producto orgánico de amplio espectro que combina extractos vegetales, aceites esenciales, aceite marino, diatomáceas y compuestos azufrados para proteger cultivos contra plagas de alto impacto.",
     beneficios: [
-      "Estimula el vigor de la planta y puede contribuir al rendimiento y calidad de la producción.",
-      "Favorece el aprovechamiento de nutrientes y mejora la estructura del suelo.",
+      "Ampliado espectro de acción sobre insectos y ácaros.",
+      "Activa mecanismos de defensa de la planta.",
+      "No provoca resistencia por su diversidad de componentes activos.",
     ],
     incluye: [
-      "",
-      "",
-      "",
-      " ",
-      " ",
-      " ",
+      "Extracto de canela (15%)",
+      "Extracto de cuasia (5%)",
+      "Extracto cítrico (15%)",
+      "Agentes emulsionantes, estabilizantes, adherentes, penetrantes, surfactantes y diluyentes (65%)",
     ],
     imagen: zenspider,
   },
   {
     nombre: "MAX-KILL PLUS",
-    categorias: "BIOPLAGICIDAS",
+    categorias: "Insecticida orgánico",
     descripcion:
-      "Insecticida orgánico derivado de extractos orgánicos vegetales con diluyentes y surfactantes que son inofensivos para los insectos benéficos en todos los cultivos de hortalizas, granos y frutales.",
+      "Insecticida orgánico derivado de extractos vegetales con diluyentes y surfactantes que son inofensivos para los insectos benéficos y eficaces contra plagas clave en hortalizas, granos y frutales.",
     beneficios: [
-      "Estimula el vigor de la planta y puede contribuir al rendimiento y calidad de la producción.",
-      "Favorece el aprovechamiento de nutrientes y mejora la estructura del suelo.",
+      "Controla trips, mosquita blanca, áfidos y otros vectores de enfermedades virales.",
+      "Compatible con sistemas agrícolas de bajo impacto ambiental.",
+      "Tiempo de reposo de cosecha de 0 días y reentrada a 2 horas.",
     ],
     incluye: [
-      "",
-      "",
-      "",
-      " ",
-      " ",
-      " ",
+      "Extracto de crisantemo (0.25%)",
+      "Extracto de ajo (2.0%)",
+      "Extracto de canela (2.0%)",
+      "Extracto de neem (2.0%)",
+      "Extracto de mostaza (2.0%)",
+      "Diluyentes y acondicionadores (91.75%)",
     ],
     imagen: maxkillplus,
   },
   {
     nombre: "ZEN-CU",
-    categorias: "BIOPLAGICIDAS",
+    categorias: "Bactericida agrícola",
     descripcion:
-      "Bactericida agrícola de contacto, elaborado con gluconato de cobre. Preventivo y curativo contra enfermedades ocasionadas por bacterias fitopatógenas. Actúa contra las bacterias rompiendo su membrana celular. No causa efectos fitotóxicos a las dosis recomendados.",
+      "Bactericida de contacto elaborado con gluconato de cobre, preventivo y curativo contra enfermedades bacterianas fitopatógenas; actúa rompiendo la membrana celular bacteriana sin causar fitotoxicidad en dosis recomendadas.",
     beneficios: [
-      "Estimula el vigor de la planta y puede contribuir al rendimiento y calidad de la producción.",
-      "Favorece el aprovechamiento de nutrientes y mejora la estructura del suelo.",
+      "Acción preventiva y curativa sobre bacterias fitopatógenas.",
+      "No genera fitotoxicidad a la dosis recomendada.",
+      "Favorece la protección del cultivo en etapas críticas de desarrollo.",
     ],
     incluye: [
-      "",
-      "",
-      "",
-      " ",
-      " ",
-      " ",
+      "Gluconato de cobre (26%, aporta 14% de Cu metálico)",
+      "Acondicionadores y diluyentes (74%)",
     ],
     imagen: zencu,
   },
   {
     nombre: "ZEN-FUNGI",
-    categorias: "BIOPLAGICIDAS",
+    categorias: "Fungicida-bactericida",
     descripcion:
-      "Es un fungicida-bactericida cuyo ingrediente activo es el extracto de gobernadora (Larrea Tridentata), diseñado para disminuir de manera significativa los efectos por el ataque de hongos y bacterias hacia los cultivos agrícolas. Por ser formulado a base de extractos vegetales es un producto que no representa riesgo para el ambiente.",
+      "Fungicida-bactericida a base de extracto de gobernadora (Larrea tridentata), diseñado para reducir significativamente el daño de hongos y bacterias en cultivos agrícolas sin representar riesgo para el ambiente.",
     beneficios: [
-      "Estimula el vigor de la planta y puede contribuir al rendimiento y calidad de la producción.",
-      "Favorece el aprovechamiento de nutrientes y mejora la estructura del suelo.",
+      "Controla hongos y bacterias sobre follaje y suelo.",
+      "Se aplica en presencia de los primeros síntomas de la enfermedad.",
+      "Formulación de origen vegetal con bajo riesgo ambiental.",
     ],
     incluye: [
-      "",
-      "",
-      "",
-      " ",
-      " ",
-      " ",
+      "Extracto de gobernadora (Larrea tridentata) (90%)",
+      "Diluyentes (10%)",
     ],
     imagen: zenfungi,
   },
   {
     nombre: "FUNBAC-PLUS",
-    categorias: "BIOPLAGICIDAS",
+    categorias: "Fungicida-bactericida",
     descripcion:
-      "Fungicida -bactericida de amplio espectro, formulado a base de aceites especiales y extractos de origen naturales incorporados mediante un proceso de hidrolisis que proporcionan una protección al cultivo contra hongos y bacterias perjudiciales sin provocar estrés ni intoxicación.",
+      "Fungicida-bactericida de amplio espectro formulado con aceites especiales y extractos de origen natural, incorporados mediante hidrolisis para proteger al cultivo contra hongos y bacterias sin provocar estrés ni intoxicación.",
     beneficios: [
-      "Estimula el vigor de la planta y puede contribuir al rendimiento y calidad de la producción.",
-      "Favorece el aprovechamiento de nutrientes y mejora la estructura del suelo.",
+      "Amplio espectro contra hongos y bacterias perjudiciales.",
+      "Protección del cultivo sin provocar estrés ni intoxicación.",
+      "Útil en hortalizas y cultivos de alto valor económico.",
     ],
     incluye: [
-      "",
-      "",
-      "",
-      " ",
-      " ",
-      " ",
+      "Aceite de árbol de té (5%)",
+      "Aceite de cedro (2%)",
+      "Aceite de eucalipto (1%)",
+      "Diluyentes y acondicionadores (92%)",
     ],
     imagen: funbacplus,
   },
   {
     nombre: "ENHANCER",
-    categorias: "BIOPLAGICIDAS",
+    categorias: "Coadyuvante agrícola",
     descripcion:
-      "Reforzador enfocado a aumenta en gran medida la eficacia de los fungicidas y pesticidas comunes. Reduce la tensión superficial del agua, aumenta la adherencia, aumenta la cobertura, aumenta la penetración, ayuda a enfermedades fúngicas y bacterianas de control.",
+      "Coadyuvante que mejora la eficacia de fungicidas y pesticidas, optimizando adherencia, cobertura, penetración y desempeño en el follaje para fortalecer el control fitosanitario.",
     beneficios: [
-      "Estimula el vigor de la planta y puede contribuir al rendimiento y calidad de la producción.",
-      "Favorece el aprovechamiento de nutrientes y mejora la estructura del suelo.",
+      "Mejora la eficacia de fungicidas y pesticidas.",
+      "Aumenta la adherencia y la cobertura foliar.",
+      "Ayuda a lograr mayores niveles de sanitización del fruto y del cultivo.",
     ],
     incluye: [
-      "",
-      "",
-      "",
-      " ",
-      " ",
-      " ",
+      "Mezcla patentada de sulfonato alquilarícos y sulfato alquílico (20%)",
+      "Ingredientes inertes (80%)",
     ],
     imagen: enhancer,
   },
-
-  
   ];
 
 export const productosPorMarca: Record<(typeof marcas)[number]["slug"], Producto[]> = {

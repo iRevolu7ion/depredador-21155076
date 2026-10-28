@@ -23,6 +23,20 @@ const certificacionesTierraDeMonte = [
   { nombre: "OMRI Listed", detalle: "For Organic Use" },
 ];
 
+const certificacionesGrupoAlgamar = [
+  { nombre: "OMRI Listed", detalle: "For Organic Use" },
+  { nombre: "NOM 100%", detalle: "Calidad y cumplimiento" },
+  { nombre: "Hecho en México", detalle: "Origen nacional" },
+  { nombre: "COFEPRIS", detalle: "Protección sanitaria" },
+];
+
+const certificacionesVeganic = [
+  { nombre: "Vegan", detalle: "Certificado sin ingredientes animales" },
+  { nombre: "Cruelty Free", detalle: "Sin pruebas en animales" },
+  { nombre: "OMRI", detalle: "Permiso para uso orgánico" },
+  { nombre: "NeoDuo", detalle: "Tecnología de eficiencia nutricional" },
+];
+
 export const Route = createFileRoute("/catalogo/$marca")({
   loader: ({ params }) => {
     const marca = marcas.find((item) => item.slug === params.marca);
@@ -52,7 +66,11 @@ function MarcaCatalogo() {
       ? certificacionesTierraDeMonte
       : marca.slug === "novedadesdasa"
         ? certificacionesDasa
-        : null;
+        : marca.slug === "grupoalgamar"
+          ? certificacionesGrupoAlgamar
+          : marca.slug === "veganic"
+            ? certificacionesVeganic
+            : null;
 
   return (
     <>
@@ -82,7 +100,11 @@ function MarcaCatalogo() {
                 <p className="mt-3 text-sm leading-6 text-muted-foreground">
                   {marca.slug === "tierrademonte"
                     ? "Distintivos y certificaciones de Tierra de Monte."
-                    : "Novedades Agrícolas DASA presenta estos reconocimientos y respaldos para sus productos y procesos."}
+                    : marca.slug === "grupoalgamar"
+                      ? "Distintivos y certificaciones que respaldan la calidad y el uso responsable de los productos de Grupo Algamar."
+                      : marca.slug === "veganic"
+                        ? "Certificaciones y distintivos que respaldan la calidad, sostenibilidad y compromiso de Veganic."
+                        : "Novedades Agrícolas DASA presenta estos reconocimientos y respaldos para sus productos y procesos."}
                 </p>
               </div>
               <ul className="mx-auto mt-7 grid max-w-5xl grid-cols-2 gap-3 sm:grid-cols-3">
