@@ -1,11 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowUpRight, Bug, Mail } from "lucide-react";
-import { PageHero, meta } from "@/components/site-chrome";
-import insectosFondo from "@/assets/hero.jpg";
-import campo3 from "@/assets/Campo3.jpeg";
-import aplicacionCrisopa from "@/assets/Aplicacion Crisopas.jpeg";
-import cultivoFondo from "@/assets/chiles.jpg";
+import { ArrowUpRight, Bug, Mail, ArrowDown, ChevronDown, Check, X } from "lucide-react";
+import { meta } from "@/components/site-chrome";
 import crisopa from "@/assets/crisopaCarnea.jpeg";
 import catarinas from "@/assets/catarinas.jpeg";
 import AvispaParasitoidehuevos from "@/assets/TRICHOGRAMMA-1_opt-min.png";
@@ -33,10 +29,7 @@ const beneficialInsects = [
       "En su etapa larval, especialmente durante el tercer instar, es un depredador muy activo que localiza a sus presas mediante señales químicas, físicas y visuales.",
     targets:
       "Huevos, ninfas, larvas y adultos de pulgones, gusanos, ácaros, trips, chinches y piojos harinosos.",
-    presentation: [
-      "Huevos a granel (aproximadamente 5,000 por mililitro).",
-      "Adultos en frascos.",
-    ],
+    presentation: ["Huevos a granel (aproximadamente 5,000 por mililitro).", "Adultos en frascos."],
     application: [
       "Aplicar los huevos puros con pincel.",
       "Esparcir el material con salvado en los cogollos, procurando que permanezca en la planta.",
@@ -221,27 +214,19 @@ function BeneficialInsectEstimator() {
   return (
     <section
       id="estimador"
-      className="relative isolate scroll-mt-20 overflow-hidden border-y border-border bg-secondary py-16 sm:py-20"
+      className="scroll-mt-24 border-y border-border bg-secondary/50 py-12 sm:py-16"
     >
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-20 bg-cover bg-center"
-        style={{ backgroundImage: `url(${aplicacionCrisopa})` }}
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-b from-background/45 via-secondary/35 to-background/55"
-      />
       <div className="relative z-10 mx-auto max-w-5xl px-6">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary drop-shadow-sm">
-            Estimador rápido
+            Encuentra tu solución biológica
           </p>
           <h2 className="mt-3 text-3xl text-foreground drop-shadow-sm sm:text-4xl">
             ¿Qué problema enfrentas?
           </h2>
-          <p className="mx-auto mt-4 max-w-xl rounded-xl bg-background/80 px-4 py-3 text-base font-medium leading-7 text-foreground shadow-sm backdrop-blur-sm">
-            Selecciona la plaga que quieres controlar y descubre qué insecto benéfico puede ayudarte.
+          <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-muted-foreground">
+            Selecciona la plaga que quieres controlar y descubre qué insecto benéfico puede
+            ayudarte.
           </p>
         </div>
 
@@ -258,23 +243,36 @@ function BeneficialInsectEstimator() {
                     key={problem.label}
                     type="button"
                     aria-pressed={isSelected}
-                    onClick={() => setSelectedProblem(problem)}
-                    className={`min-h-12 rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+                    onClick={() => setSelectedProblem(isSelected ? null : problem)}
+                    className={`flex min-h-12 items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                       isSelected
                         ? "border-primary bg-primary text-primary-foreground"
                         : "border-border bg-background text-muted-foreground hover:border-primary/50 hover:text-foreground"
                     }`}
                   >
+                    {isSelected && <Check aria-hidden="true" className="size-4 shrink-0" />}
                     {problem.label}
                   </button>
                 );
               })}
             </div>
           </fieldset>
+          {selectedProblem && (
+            <button
+              type="button"
+              onClick={() => setSelectedProblem(null)}
+              className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+            >
+              <X className="size-4" aria-hidden="true" /> Limpiar selección
+            </button>
+          )}
 
           {selectedProblem ? (
             recommendations.length > 0 ? (
-              <div className="mt-7 rounded-xl border border-primary/25 bg-secondary/50 p-5 sm:p-6">
+              <div
+                aria-live="polite"
+                className="mt-7 rounded-xl border border-primary/25 bg-secondary/50 p-5 sm:p-6"
+              >
                 <div className="flex items-start gap-3">
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
                     <Bug aria-hidden="true" className="size-5" />
@@ -307,6 +305,12 @@ function BeneficialInsectEstimator() {
                           {insect.scientificName}
                         </p>
                         <p className="mt-2 text-sm leading-6 text-muted-foreground">{reason}</p>
+                        <a
+                          href={insectAnchor(insect.scientificName)}
+                          className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+                        >
+                          Ver organismo <ArrowUpRight className="size-3" aria-hidden="true" />
+                        </a>
                       </div>
                     </li>
                   ))}
@@ -341,6 +345,8 @@ function BeneficialInsectEstimator() {
   );
 }
 
+const insectAnchor = (name: string) => "#insecto-" + name.toLowerCase().replace(/\s+/g, "-");
+
 export const Route = createFileRoute("/insectos-beneficos")({
   head: () =>
     meta(
@@ -349,27 +355,54 @@ export const Route = createFileRoute("/insectos-beneficos")({
     ),
   component: () => (
     <>
-      <PageHero
-        eyebrow="Control biológico"
-        title="Insectos benéficos"
-        intro="Conoce cómo actúan estos organismos, qué plagas ayudan a controlar y cómo se presentan para su liberación en campo."
-      />
+      <section className="bg-secondary">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-6 py-10 lg:grid-cols-2 lg:py-16">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
+              Control biológico · Depredador
+            </p>
+            <h1 className="mt-4 text-4xl leading-tight sm:text-6xl">Insectos benéficos</h1>
+            <p className="mt-5 max-w-xl text-lg leading-8 text-muted-foreground">
+              Conoce cómo actúan estos organismos, qué plagas ayudan a controlar y cómo se presentan
+              para su liberación en campo.
+            </p>
+            <a
+              href="#estimador"
+              className="mt-7 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground"
+            >
+              Encuentra tu solución <ArrowDown className="size-4" aria-hidden="true" />
+            </a>
+          </div>
+          <div className="relative overflow-hidden rounded-2xl bg-primary">
+            <img
+              src={crisopa}
+              alt="Larva de crisopa sobre una hoja"
+              className="aspect-[4/3] w-full object-cover"
+              fetchPriority="high"
+            />
+            <span className="absolute bottom-4 left-4 rounded-full bg-background px-4 py-2 text-sm font-semibold text-foreground">
+              Crisopa · Chrysoperla carnea
+            </span>
+          </div>
+        </div>
+      </section>
       <BeneficialInsectEstimator />
-      <section className="relative isolate overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-1 bg-cover bg-center"
-          style={{ backgroundImage: `url(${campo3})` }}
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-background/85 backdrop-blur-[2px]"
-        />
-        <div className="mx-auto grid max-w-7xl gap-6 px-6 py-16 sm:grid-cols-2">
+      <section id="catalogo-insectos" className="bg-background py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-6">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
+            Nuestros aliados
+          </p>
+          <h2 className="mt-3 text-3xl sm:text-4xl">Conoce los insectos benéficos</h2>
+          <p className="mt-3 max-w-2xl text-muted-foreground">
+            Explora sus plagas objetivo y consulta la información técnica de cada organismo.
+          </p>
+        </div>
+        <div className="mx-auto grid max-w-7xl items-start gap-6 px-6 pt-8 sm:grid-cols-2">
           {beneficialInsects.map((insect) => (
             <article
               key={insect.scientificName}
-              className="group overflow-hidden rounded-xl border border-border/80 bg-card/95 shadow-sm transition-shadow hover:shadow-lg"
+              id={insectAnchor(insect.scientificName).slice(1)}
+              className="scroll-mt-24 group overflow-hidden rounded-xl border border-border/80 bg-card/95 shadow-sm transition-shadow hover:shadow-lg"
             >
               <div className="relative aspect-[16/9] overflow-hidden bg-secondary">
                 <img
@@ -383,71 +416,73 @@ export const Route = createFileRoute("/insectos-beneficos")({
                   className="absolute inset-0 bg-gradient-to-t from-primary/75 via-transparent to-transparent"
                 />
                 <span className="absolute bottom-4 left-5 rounded-full border border-white/40 bg-primary/80 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm">
-                  {insect.commonName}
+                  {insect.commonName.startsWith("Avispa") ? "Parasitoide" : "Depredador natural"}
                 </span>
               </div>
               <div className="p-6">
-                <h2 className="font-display text-2xl italic text-card-foreground">
-                  {insect.scientificName}
-                </h2>
-                <dl className="mt-6 space-y-5">
-                  <div>
-                    <dt className="font-semibold text-foreground">Mecanismo de acción</dt>
-                    <dd className="mt-1 text-sm leading-6 text-muted-foreground">
-                      {insect.mechanism}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="font-semibold text-foreground">Plagas que controla</dt>
-                    <dd className="mt-1 text-sm leading-6 text-muted-foreground">
-                      {insect.targets}
-                    </dd>
-                  </div>
-                  {"crops" in insect && insect.crops && (
+                <h3 className="text-2xl text-card-foreground">{insect.commonName}</h3>
+                <p className="mt-1 italic text-muted-foreground">{insect.scientificName}</p>
+                <p className="mt-4 text-xs font-bold uppercase tracking-wider text-primary">
+                  Plagas objetivo
+                </p>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{insect.targets}</p>
+                <details className="mt-5 border-t border-border pt-4">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                    Ver ficha técnica <ChevronDown className="size-5" aria-hidden="true" />
+                  </summary>
+                  <dl className="mt-6 space-y-5">
                     <div>
-                      <dt className="font-semibold text-foreground">Cultivos y áreas de uso</dt>
+                      <dt className="font-semibold text-foreground">Mecanismo de acción</dt>
                       <dd className="mt-1 text-sm leading-6 text-muted-foreground">
-                        {insect.crops}
+                        {insect.mechanism}
                       </dd>
                     </div>
-                  )}
-                  {"presentation" in insect && insect.presentation && (
-                    <div>
-                      <dt className="font-semibold text-foreground">Presentación comercial</dt>
-                      {Array.isArray(insect.presentation) ? (
-                        <dd>
-                          <ul className="mt-1 list-disc space-y-1 pl-5 text-sm leading-6 text-muted-foreground">
-                            {insect.presentation.map((item) => (
-                              <li key={item}>{item}</li>
-                            ))}
-                          </ul>
-                        </dd>
-                      ) : (
+                    {"crops" in insect && insect.crops && (
+                      <div>
+                        <dt className="font-semibold text-foreground">Cultivos y áreas de uso</dt>
                         <dd className="mt-1 text-sm leading-6 text-muted-foreground">
-                          {insect.presentation}
+                          {insect.crops}
                         </dd>
-                      )}
-                    </div>
-                  )}
-                  {"application" in insect && insect.application && (
-                    <div>
-                      <dt className="font-semibold text-foreground">Aplicación</dt>
-                      {Array.isArray(insect.application) ? (
-                        <dd>
-                          <ul className="mt-1 list-disc space-y-1 pl-5 text-sm leading-6 text-muted-foreground">
-                            {insect.application.map((item) => (
-                              <li key={item}>{item}</li>
-                            ))}
-                          </ul>
-                        </dd>
-                      ) : (
-                        <dd className="mt-1 text-sm leading-6 text-muted-foreground">
-                          {insect.application}
-                        </dd>
-                      )}
-                    </div>
-                  )}
-                </dl>
+                      </div>
+                    )}
+                    {"presentation" in insect && insect.presentation && (
+                      <div>
+                        <dt className="font-semibold text-foreground">Presentación comercial</dt>
+                        {Array.isArray(insect.presentation) ? (
+                          <dd>
+                            <ul className="mt-1 list-disc space-y-1 pl-5 text-sm leading-6 text-muted-foreground">
+                              {insect.presentation.map((item) => (
+                                <li key={item}>{item}</li>
+                              ))}
+                            </ul>
+                          </dd>
+                        ) : (
+                          <dd className="mt-1 text-sm leading-6 text-muted-foreground">
+                            {insect.presentation}
+                          </dd>
+                        )}
+                      </div>
+                    )}
+                    {"application" in insect && insect.application && (
+                      <div>
+                        <dt className="font-semibold text-foreground">Aplicación</dt>
+                        {Array.isArray(insect.application) ? (
+                          <dd>
+                            <ul className="mt-1 list-disc space-y-1 pl-5 text-sm leading-6 text-muted-foreground">
+                              {insect.application.map((item) => (
+                                <li key={item}>{item}</li>
+                              ))}
+                            </ul>
+                          </dd>
+                        ) : (
+                          <dd className="mt-1 text-sm leading-6 text-muted-foreground">
+                            {insect.application}
+                          </dd>
+                        )}
+                      </div>
+                    )}
+                  </dl>
+                </details>
               </div>
             </article>
           ))}
@@ -456,3 +491,6 @@ export const Route = createFileRoute("/insectos-beneficos")({
     </>
   ),
 });
+
+
+
