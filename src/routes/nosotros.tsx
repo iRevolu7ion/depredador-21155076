@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { meta } from "@/components/site-chrome";
 import vasoFondo from "@/assets/VasoFrioDepredador.png";
 import chilesFondo from "@/assets/chiles.jpg";
+import campo from "@/assets/Campo.jpeg";
 import mexicoStrategyMap from "@/assets/PresenciaEnMexico.jpeg";
 import tierraDeMonteLogo from "@/assets/brand-logos/TierraDeMonte-logo.png";
 import novedadesDasaLogo from "@/assets/brand-logos/NovedadesDasa-logo.png";
@@ -58,7 +59,7 @@ export const Route = createFileRoute("/nosotros")({
       <section
         className="relative overflow-hidden border-b border-border"
         style={{
-          backgroundImage: `linear-gradient(90deg, rgba(10, 36, 25, 0.72) 0%, rgba(10, 36, 25, 0.52) 58%, rgba(10, 36, 25, 0.24) 100%), url(${chilesFondo})`,
+          backgroundImage: `linear-gradient(90deg, rgba(10, 36, 25, 0.72) 0%, rgba(10, 36, 25, 0.52) 58%, rgba(10, 36, 25, 0.24) 100%), url(${campo})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
@@ -104,7 +105,7 @@ export const Route = createFileRoute("/nosotros")({
       <div
         className="relative"
         style={{
-          backgroundImage: `linear-gradient(90deg, rgba(10, 36, 25, 0.72) 0%, rgba(10, 36, 25, 0.52) 58%, rgba(10, 36, 25, 0.24) 100%), url(${chilesFondo})`,
+          backgroundImage: `linear-gradient(90deg, rgba(10, 36, 25, 0.72) 0%, rgba(10, 36, 25, 0.52) 58%, rgba(10, 36, 25, 0.24) 100%), url(${campo})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",

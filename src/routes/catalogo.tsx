@@ -1,5 +1,6 @@
 import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import { PageHero, meta } from "@/components/site-chrome";
+import catalogoVivero from "@/assets/catalogo-vivero.png";
 import tierraDeMonteLogo from "@/assets/brand-logos/TierraDeMonte-logo.png";
 import novedadesDasaLogo from "@/assets/brand-logos/NovedadesDasa-logo.png";
 import vegetalPrimsLogo from "@/assets/brand-logos/VegetalPrims-logo.png";
@@ -1149,6 +1150,7 @@ export const Route = createFileRoute("/catalogo")({
         eyebrow="Catálogo"
         title="Catálogo de productos"
         intro="Conoce los productos de nuestras distintas líneas para nutrición, protección y bioestimulación de cultivos."
+        backgroundImage={catalogoVivero}
       />
       <nav
         aria-label="Marcas del catálogo"

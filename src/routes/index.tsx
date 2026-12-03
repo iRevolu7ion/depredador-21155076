@@ -1,6 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import hero from "@/assets/hero.jpg";
 import suelo from "@/assets/suelo.jpg";
+import campo from "@/assets/Campo.jpeg";
+import mariquita from "@/assets/Mariquita2.jpeg";
+import gusano from "@/assets/Gusano.jpeg";
 import { NAV, meta } from "@/components/site-chrome";
 import { ArrowRight } from "lucide-react";
 
@@ -13,11 +16,12 @@ function Index() {
   return (
     <>
       <section className="relative min-h-[80vh] overflow-hidden">
-        <img src={hero} alt="Catarina sobre hoja de tomate" width={1600} height={1008} className="absolute inset-0 h-full w-full object-cover" />
+        <img src={mariquita} alt="Catarina sobre hoja de tomate" width={1600} height={1008} className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-hero-overlay" />
         <div className="relative mx-auto flex min-h-[80vh] max-w-7xl flex-col justify-center px-6">
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">Control biológico</p>
           <h1 className="mt-4 max-w-2xl text-5xl leading-tight text-primary-foreground md:text-7xl">La naturaleza trabaja para tu cultivo</h1>
+          <p className="mt-6 max-w-xl text-lg text-primary-foreground/85">Manejo Biológico integral en un ecosistema de producción de alimentos.</p>
           <p className="mt-6 max-w-xl text-lg text-primary-foreground/85">Insectos benéficos, microorganismos y bioestimulantes para producir más, con menos químicos.</p>
           <Link to="/catalogo" className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-accent-foreground transition-transform hover:scale-105">
             Ver catálogo <ArrowRight className="h-4 w-4" />
@@ -40,7 +44,7 @@ function Index() {
       </section>
 
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 pb-24 md:grid-cols-2">
-        <img src={suelo} alt="Suelo vivo" loading="lazy" width={1200} height={912} className="rounded-lg object-cover" />
+        <img src={gusano} alt="Suelo vivo" loading="lazy" width={1200} height={912} className="rounded-lg object-cover" />
         <div>
           <h2 className="text-4xl text-foreground">Suelos vivos, cosechas fuertes</h2>
           <p className="mt-4 text-muted-foreground">Acompañamos a productores de todo México con asesoría técnica en campo y programas integrales de manejo biológico.</p>

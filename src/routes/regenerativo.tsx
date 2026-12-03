@@ -26,7 +26,7 @@ const fotosCampo = [
   {
     src: productosEnSurco,
     alt: "Productos para el cultivo colocados junto a un surco",
-    descripcion: "Acompañamiento del cultivo desde el surco",
+    descripcion: "Acompañamiento del cultivo incluso en invernadero",
     proporciones: "aspect-[4/3]",
   },
   {

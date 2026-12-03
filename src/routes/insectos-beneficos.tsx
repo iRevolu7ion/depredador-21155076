@@ -3,6 +3,8 @@ import { useState } from "react";
 import { ArrowUpRight, Bug, Mail } from "lucide-react";
 import { PageHero, meta } from "@/components/site-chrome";
 import insectosFondo from "@/assets/hero.jpg";
+import campo3 from "@/assets/Campo3.jpeg";
+import aplicacionCrisopa from "@/assets/Aplicacion Crisopas.jpeg";
 import cultivoFondo from "@/assets/chiles.jpg";
 import crisopa from "@/assets/crisopaCarnea.jpeg";
 import catarinas from "@/assets/catarinas.jpeg";
@@ -33,7 +35,6 @@ const beneficialInsects = [
       "Huevos, ninfas, larvas y adultos de pulgones, gusanos, ácaros, trips, chinches y piojos harinosos.",
     presentation: [
       "Huevos a granel (aproximadamente 5,000 por mililitro).",
-      "Huevos mezclados con salvado de trigo humedecido.",
       "Adultos en frascos.",
     ],
     application: [
@@ -224,22 +225,23 @@ function BeneficialInsectEstimator() {
     >
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-cover bg-center"
-        style={{ backgroundImage: `url(${insectosFondo})` }}
+        className="absolute inset-0 -z-20 bg-cover bg-center"
+        style={{ backgroundImage: `url(${aplicacionCrisopa})` }}
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-b from-background/90 via-secondary/85 to-background/95"
+        className="absolute inset-0 -z-10 bg-gradient-to-b from-background/45 via-secondary/35 to-background/55"
       />
-      <div className="relative mx-auto max-w-5xl px-6">
+      <div className="relative z-10 mx-auto max-w-5xl px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary drop-shadow-sm">
             Estimador rápido
           </p>
-          <h2 className="mt-3 text-3xl text-foreground sm:text-4xl">¿Qué problema enfrentas?</h2>
-          <p className="mt-4 text-base leading-7 text-muted-foreground">
-            Selecciona una plaga para conocer qué insecto benéfico de nuestro catálogo puede
-            ayudarte a controlarla.
+          <h2 className="mt-3 text-3xl text-foreground drop-shadow-sm sm:text-4xl">
+            ¿Qué problema enfrentas?
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl rounded-xl bg-background/80 px-4 py-3 text-base font-medium leading-7 text-foreground shadow-sm backdrop-blur-sm">
+            Selecciona la plaga que quieres controlar y descubre qué insecto benéfico puede ayudarte.
           </p>
         </div>
 
@@ -356,8 +358,8 @@ export const Route = createFileRoute("/insectos-beneficos")({
       <section className="relative isolate overflow-hidden">
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-cover bg-center"
-          style={{ backgroundImage: `url(${cultivoFondo})` }}
+          className="absolute inset-0 -z-1 bg-cover bg-center"
+          style={{ backgroundImage: `url(${campo3})` }}
         />
         <div
           aria-hidden="true"

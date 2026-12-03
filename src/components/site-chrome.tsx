@@ -147,19 +147,54 @@ export function SiteFooter() {
   );
 }
 
-export function PageHero({ eyebrow, title, intro }: { eyebrow: string; title: string; intro: string }) {
+export function PageHero({
+  eyebrow,
+  title,
+  intro,
+  backgroundImage,
+}: {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  backgroundImage?: string;
+}) {
   return (
-    <section className="border-b border-border bg-secondary">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 md:py-20">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary sm:text-xs">
-          {eyebrow}
-        </p>
-        <h1 className="mt-4 max-w-3xl text-4xl leading-tight text-foreground sm:text-5xl md:text-6xl">
-          {title}
-        </h1>
-        <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-          {intro}
-        </p>
+    <section
+      className={`relative isolate overflow-hidden border-b border-border ${
+        backgroundImage ? "min-h-[360px] bg-secondary" : "bg-secondary"
+      }`}
+    >
+      {backgroundImage && (
+        <>
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-20 bg-cover bg-center"
+            style={{ backgroundImage: `url(${backgroundImage})` }}
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-gradient-to-r from-background/95 via-background/75 to-background/10"
+          />
+        </>
+      )}
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 md:flex md:min-h-[360px] md:items-center md:py-20">
+        <div
+          className={
+            backgroundImage
+              ? "max-w-2xl rounded-2xl border border-white/40 bg-background/80 px-5 py-7 shadow-sm backdrop-blur-sm sm:px-8"
+              : ""
+          }
+        >
+          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary sm:text-xs">
+            {eyebrow}
+          </p>
+          <h1 className="mt-4 max-w-3xl text-4xl leading-tight text-foreground sm:text-5xl md:text-6xl">
+            {title}
+          </h1>
+          <p className="mt-6 max-w-2xl text-base leading-7 text-foreground/80 sm:text-lg">
+            {intro}
+          </p>
+        </div>
       </div>
     </section>
   );
