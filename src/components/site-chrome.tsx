@@ -124,7 +124,7 @@ export function SiteFooter() {
               contacto@depredador.mx
             </a>
             <a
-              href="tel:+520000000000"
+              href="tel:+526291019314"
               className="flex items-center gap-3 opacity-75 transition-opacity hover:opacity-100"
             >
               <Phone aria-hidden="true" className="size-4 shrink-0 text-accent" />

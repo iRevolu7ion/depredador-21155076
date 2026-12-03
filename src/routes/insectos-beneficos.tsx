@@ -1,6 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowUpRight, Bug, Mail, ArrowDown, ChevronDown, Check, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Bug,
+  Mail,
+  ArrowDown,
+  ChevronDown,
+  Check,
+  X,
+  MessageCircle,
+} from "lucide-react";
 import { meta } from "@/components/site-chrome";
 import crisopa from "@/assets/crisopaCarnea.jpeg";
 import catarinas from "@/assets/catarinas.jpeg";
@@ -201,15 +210,16 @@ function BeneficialInsectEstimator() {
       return insect ? [{ insect, reason: recommendation.reason }] : [];
     }) ?? [];
 
-  const quoteHref = selectedProblem
-    ? `mailto:contacto@depredador.mx?subject=${encodeURIComponent(
-        `Consulta sobre control biológico: ${selectedProblem.label}`,
-      )}&body=${encodeURIComponent(
-        `Hola, quisiera recibir más información y una cotización para controlar ${selectedProblem.label}.\n\nInsectos benéficos recomendados: ${recommendations
-          .map(({ insect }) => insect.commonName)
-          .join(", ")}.\n\nCultivo y ubicación:\n`,
-      )}`
-    : undefined;
+  const contactMessage = selectedProblem
+    ? `Hola, quisiera recibir asesoría sobre control biológico para ${selectedProblem.label}.\n\nInsectos benéficos recomendados: ${recommendations
+        .map(({ insect }) => insect.commonName)
+        .join(", ")}.\n\nCultivo y ubicación: `
+    : "Hola, quisiera recibir asesoría sobre control biológico para mi cultivo.";
+
+  const whatsappHref = `https://wa.me/526291019314?text=${encodeURIComponent(contactMessage)}`;
+  const quoteHref = `mailto:contacto@depredador.mx?subject=${encodeURIComponent(
+    `Consulta sobre control biológico: ${selectedProblem?.label ?? "Asesoría"}`,
+  )}&body=${encodeURIComponent(contactMessage)}`;
 
   return (
     <section
@@ -316,14 +326,25 @@ function BeneficialInsectEstimator() {
                   ))}
                 </ul>
 
-                <a
-                  href={quoteHref}
-                  className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:w-auto"
-                >
-                  <Mail aria-hidden="true" className="size-4" />
-                  Solicitar información y cotización
-                  <ArrowUpRight aria-hidden="true" className="size-4" />
-                </a>
+                <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  >
+                    <MessageCircle aria-hidden="true" className="size-5" />
+                    Solicitar asesoría por WhatsApp
+                    <ArrowUpRight aria-hidden="true" className="size-4" />
+                  </a>
+                  <a
+                    href={quoteHref}
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-primary px-5 py-3 text-sm font-semibold text-primary transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  >
+                    <Mail aria-hidden="true" className="size-4" />
+                    Cotizar por correo
+                  </a>
+                </div>
               </div>
             ) : (
               <p className="mt-6 text-center text-sm text-muted-foreground">
@@ -491,6 +512,3 @@ export const Route = createFileRoute("/insectos-beneficos")({
     </>
   ),
 });
-
-
-
