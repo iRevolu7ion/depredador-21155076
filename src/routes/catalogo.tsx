@@ -62,6 +62,10 @@ import zenfungi from "@/assets/BOTELLA-ZEN-FUNGI-1.webp";
 import funbacplus from "@/assets/funbac-botella-nueva.webp";
 import enhancer from "@/assets/ENHANCER.webp";
 import ambar from "@/assets/Ambar.webp";
+import ambarLogo from "@/assets/AmbarLogoFinal.png";
+import ambarPrimeLogo from "@/assets/ÁMBAR PRIME en maizal soleado.png";
+import GaiusLogo from "@/assets/Bidón GAIUS en campo agrícola.png";
+
 export const marcas = [
   {
     id: "tierra-de-monte",
@@ -296,6 +300,53 @@ export const productosTierraDeMonte: Producto[] = [
 ];
 export const productosNovedadesDasa: Producto[] = [
   {
+    nombre: "Kalan: Biorregenerador líquido",
+    categorias: "Bioacondicionador de suelos · Actividad microbiana y desarrollo radicular",
+    descripcion:
+      "Bioacondicionador líquido con ácidos húmicos (16%), ácidos fúlvicos (19%) y microbiología funcional. Su formulación está diseñada para mejorar la actividad microbiana, estimular el desarrollo radicular y aumentar el aprovechamiento del agua y los nutrientes desde el suelo.",
+    beneficios: [
+      "Los ácidos húmicos contribuyen a la retención de nutrientes y estimulan la actividad biológica.",
+      "Los ácidos fúlvicos facilitan la movilización y absorción de nutrientes.",
+      "Apoya la nutrición, resiliencia y salud del suelo en la rizósfera.",
+      "Contribuye al desarrollo radicular y al aprovechamiento de agua y nutrientes.",
+    ],
+    incluye: [
+      "Ácidos húmicos (16%)",
+      "Ácidos fúlvicos (19%)",
+      "Trichoderma sp.",
+      "Bacillus subtilis",
+      "Pseudomonas fluorescens",
+      "Aspergillus sp.",
+      "Penicillium sp.",
+      "Azotobacter sp.",
+    ],
+    imagen: KalanImagen,
+  },
+  {
+    nombre: "Ámbar: Bio Regenerador Concentrado",
+    categorias: "Ácidos fúlvicos · Bio-estimulante · Nutrición y transporte de nutrientes",
+    descripcion:
+      "Ámbar es un concentrado de ácidos fúlvicos derivados de Leonardita. Estimula el metabolismo de la planta y facilita el transporte de nutrientes y su asimilación en el interior de los tejidos.",
+    beneficios: [
+      "Favorece el incremento en el porcentaje de germinación de la semilla.",
+      "Estimula el metabolismo vegetal y aumenta la actividad celular.",
+      "Incrementa la permeabilidad de las membranas celulares y mejora la absorción de nutrientes.",
+      "Favorece una mayor eficiencia en aplicaciones foliares y fertilizantes.",
+      "Actúa como catalizador en la respiración de las plantas y mejora la resistencia a estrés térmico.",
+      "Promueve la sanidad, calidad y rendimiento de frutos.",
+    ],
+    incluye: [
+      "Concentrado de ácidos fúlvicos",
+      "Suelo: 3–4 L/ha según cultivo",
+      "Foliar: 2–3 L/ha según cultivo",
+      "Hidroponía: 1.30 mL/L en enraizamiento",
+      "Hidroponía: 0.25 mL/L en desarrollo vegetativo",
+      "Hidroponía: 0.30 mL/L en floración",
+    ],
+    imagen: ambarLogo,
+  },
+  
+  {
     nombre: "Gaius: Bio Regenerador Orgánico",
     categorias: "Manejo integral de plagas y enfermedades · Bio-estimulantes",
     descripcion:
@@ -312,7 +363,7 @@ export const productosNovedadesDasa: Producto[] = [
       " ",
       " ",
     ],
-    imagen: GaiusImagen,
+    imagen: GaiusLogo,
   },
   {
     nombre: "Ámbar Prime",
@@ -327,7 +378,7 @@ export const productosNovedadesDasa: Producto[] = [
       "Estimula mecanismos de defensa natural y ayuda a disminuir el estrés oxidativo.",
     ],
     incluye: ["Calcio de alta asimilación", "Elicitores fisiológicos"],
-    imagen: ambar
+    imagen: ambarPrimeLogo
   },
   {
     nombre: "Bida: Una inversión inteligente",
@@ -382,29 +433,6 @@ export const productosNovedadesDasa: Producto[] = [
       "Azotobacter sp.",
     ],
     imagen: nutripelImagen,
-  },
-  {
-    nombre: "Kalan: Biorregenerador líquido",
-    categorias: "Bioacondicionador de suelos · Actividad microbiana y desarrollo radicular",
-    descripcion:
-      "Bioacondicionador líquido con ácidos húmicos (16%), ácidos fúlvicos (19%) y microbiología funcional. Su formulación está diseñada para mejorar la actividad microbiana, estimular el desarrollo radicular y aumentar el aprovechamiento del agua y los nutrientes desde el suelo.",
-    beneficios: [
-      "Los ácidos húmicos contribuyen a la retención de nutrientes y estimulan la actividad biológica.",
-      "Los ácidos fúlvicos facilitan la movilización y absorción de nutrientes.",
-      "Apoya la nutrición, resiliencia y salud del suelo en la rizósfera.",
-      "Contribuye al desarrollo radicular y al aprovechamiento de agua y nutrientes.",
-    ],
-    incluye: [
-      "Ácidos húmicos (16%)",
-      "Ácidos fúlvicos (19%)",
-      "Trichoderma sp.",
-      "Bacillus subtilis",
-      "Pseudomonas fluorescens",
-      "Aspergillus sp.",
-      "Penicillium sp.",
-      "Azotobacter sp.",
-    ],
-    imagen: KalanImagen,
   },
   ];
 export const productosVeganic: Producto[] = [

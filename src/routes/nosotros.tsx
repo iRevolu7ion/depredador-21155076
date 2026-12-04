@@ -20,6 +20,7 @@ import veganicLogo from "@/assets/brand-logos/Veganic-logo.png";
 import grupoAlgamarLogo from "@/assets/brand-logos/AlgaMar-logo.png";
 import bioproductosLogo from "@/assets/bioproducts.png";
 import chema from "@/assets/chema.jpeg";
+import CortevaLogo from "@/assets/brand-logos/CortevaLogo.jpeg";
 
 const propuestas = [
   "Soluciones integrales en nutrición, protección y bioestimulación.",
@@ -59,6 +60,11 @@ const lineasDetalle = [
     nombre: "BIOPRODUCTOS AGRÍCOLAS",
     texto: "Fórmulas de alta eficiencia que apoyan la nutrición y protección de los cultivos.",
     logo: bioproductosLogo,
+  },
+  {
+    nombre: "CORTEVA BIOLOGICALS",
+    texto: "Comprendemos los desafíos de los agricultores y ofrecemos soluciones que complementan sus prácticas agronómicas para mejorar el rendimiento de los cultivos",
+    logo: CortevaLogo,
   },
 ];
 

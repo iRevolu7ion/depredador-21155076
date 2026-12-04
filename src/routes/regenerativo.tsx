@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight, Leaf, Sprout, Wind } from "lucide-react";
 import { meta } from "@/components/site-chrome";
-import sueloFondo from "@/assets/suelo.jpg";
+import sueloFondo from "@/assets/HeroRegenerativo2.jpeg";
 import huertoProductos from "@/assets/WhatsApp Image 2026-10-27 at 23.33.50.jpeg";
 import productosEnCampo from "@/assets/WhatsApp Image 2026-10-26 at 23.33.50.jpeg";
 import productosEnSurco from "@/assets/WhatsApp Image 2026-10-27 at 23.33.21.jpeg";
