@@ -63,7 +63,8 @@ const lineasDetalle = [
   },
   {
     nombre: "CORTEVA BIOLOGICALS",
-    texto: "Comprendemos los desafíos de los agricultores y ofrecemos soluciones que complementan sus prácticas agronómicas para mejorar el rendimiento de los cultivos",
+    texto:
+      "Comprendemos los desafíos de los agricultores y ofrecemos soluciones que complementan sus prácticas agronómicas para mejorar el rendimiento de los cultivos",
     logo: CortevaLogo,
   },
 ];
@@ -206,7 +207,15 @@ function Nosotros() {
           </a>
         </div>
       </section>
-      <section className="bg-secondary">
+      <section
+        className="relative isolate overflow-hidden bg-secondary"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(245, 246, 232, 0.62), rgba(245, 246, 232, 0.72)), url('/fondos/mision-vision-valores.webp')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
         <div className={ancho + " py-16 lg:py-20"}>
           <div className="grid gap-9 md:grid-cols-2 md:gap-16">
             <div>
@@ -237,6 +246,79 @@ function Nosotros() {
           </div>
         </div>
       </section>
+      <section id="colaboracion-herdez" className="border-y border-border bg-background">
+        <div
+          className={
+            ancho + " grid items-center gap-10 py-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:py-24"
+          }
+        >
+          <div>
+            <p className={etiqueta}>Colaboración con visión nacional</p>
+            <h2 className={titulo}>Juntos por el futuro del campo mexicano.</h2>
+            <div className="mt-6 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 rounded-xl border border-border bg-white px-4 py-5 sm:gap-6 sm:px-6">
+              <img
+                src="/logos/depredador.webp"
+                alt="Depredador Control Biológico"
+                width={1180}
+                height={1153}
+                loading="lazy"
+                className="mx-auto h-28 w-full max-w-40 object-contain sm:h-36 sm:max-w-48"
+              />
+              <Handshake
+                aria-hidden="true"
+                className="size-6 text-primary/65 sm:size-7"
+                strokeWidth={1.5}
+              />
+              <img
+                src="/logos/herdez.webp"
+                alt="Grupo Herdez"
+                width={920}
+                height={700}
+                loading="lazy"
+                className="mx-auto h-24 w-full max-w-40 object-contain sm:h-32 sm:max-w-44"
+              />
+            </div>
+            <p className="mt-5 leading-8 text-muted-foreground">
+              En Depredador Control Biológico colaboramos con Grupo Herdez, con una visión
+              compartida de fortalecer la agricultura mexicana mediante el manejo biológico integral
+              y prácticas agrícolas sostenibles.
+            </p>
+            <p className="mt-4 leading-8 text-muted-foreground">
+              Conoce las iniciativas de biodiversidad, conservación del agua, cuidado del suelo y
+              tecnología aplicada al campo que presenta este video.
+            </p>
+            <a
+              href="https://wa.me/526291019314?text=Hola%2C%20me%20gustar%C3%ADa%20conocer%20m%C3%A1s%20sobre%20el%20trabajo%20de%20Depredador."
+              target="_blank"
+              rel="noopener noreferrer"
+              className={boton + " mt-7 bg-primary text-primary-foreground hover:bg-primary/90"}
+            >
+              Consultar por WhatsApp <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+          </div>
+          <figure className="min-w-0">
+            <div className="overflow-hidden rounded-2xl border border-border bg-black shadow-sm">
+              <video
+                className="block aspect-video w-full object-contain"
+                controls
+                playsInline
+                preload="none"
+                poster="/videos/herdez-portada.webp"
+                aria-label="Grupo Herdez: prácticas agrícolas sostenibles"
+              >
+                <source src="/videos/herdez.mp4" type="video/mp4" />
+                Tu navegador no admite la reproducción de video.
+                <a href="/videos/herdez.mp4">Ver video</a>
+              </video>
+            </div>
+            <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
+              <span>Grupo Herdez · Agricultura sostenible</span>
+              <span>3:35</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
       <section className={ancho + " py-16 text-center lg:py-24"}>
         <p className={etiqueta}>Líneas especializadas</p>
         <h2 className={titulo}>Nuestras alianzas</h2>
@@ -268,7 +350,15 @@ function Nosotros() {
           Explorar el catálogo <ArrowUpRight size={17} aria-hidden />
         </a>
       </section>
-      <section className="bg-secondary/50">
+      <section
+        className="relative isolate overflow-hidden bg-secondary"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(232, 238, 218, 0.86), rgba(232, 238, 218, 0.86)), url('/fondos/paisaje-agricola.webp')",
+          backgroundSize: "cover",
+          backgroundPosition: "center 58%",
+        }}
+      >
         <div
           className={ancho + " grid items-center gap-10 py-16 lg:grid-cols-2 lg:gap-16 lg:py-20"}
         >
