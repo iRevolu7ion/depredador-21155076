@@ -1244,32 +1244,37 @@ export const Route = createFileRoute("/catalogo")({
               params={{ marca: marca.slug }}
               className={
                 isGrupoAlgamar
-                  ? "flex min-h-[120px] items-center gap-4 rounded-[26px] bg-[#123a3a] p-3 shadow-sm transition hover:-translate-y-1 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:p-4"
+                  ? "flex min-h-[120px] items-center gap-3 rounded-[26px] border border-border bg-card p-3 shadow-sm transition hover:-translate-y-1 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:p-4"
                   : "flex min-h-24 items-center gap-4 rounded-xl border border-border bg-card p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               }
             >
               <span
                 className={
                   isGrupoAlgamar
-                    ? "flex h-20 w-48 shrink-0 items-center justify-center sm:h-24 sm:w-56"
+                    ? "flex h-20 w-[56%] min-w-0 shrink-0 items-center justify-center sm:h-24"
                     : "flex h-14 w-24 shrink-0 items-center justify-center"
                 }
               >
-                <img
-                  src={marca.logo}
-                  alt=""
-                  className={
-                    isGrupoAlgamar
-                      ? "h-full w-full object-contain"
-                      : "h-full w-full object-contain"
-                  }
-                />
+                {isGrupoAlgamar ? (
+                  <span
+                    aria-hidden="true"
+                    className="block h-full w-full bg-[#164D80]"
+                    style={{
+                      maskImage: `url("${marca.logo}")`,
+                      maskSize: "contain",
+                      maskPosition: "center",
+                      maskRepeat: "no-repeat",
+                    }}
+                  />
+                ) : (
+                  <img src={marca.logo} alt="" className="h-full w-full object-contain" />
+                )}
               </span>
               <span className={isGrupoAlgamar ? "flex min-w-0 flex-1 items-center" : ""}>
                 <span
                   className={
                     isGrupoAlgamar
-                      ? "block font-bold text-white"
+                      ? "block font-bold text-[#164D80]"
                       : "block font-bold text-card-foreground"
                   }
                 >
