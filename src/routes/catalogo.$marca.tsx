@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowUpRight, Check, PackageCheck } from "lucide-react";
+import { ArrowUpRight, Check, PackageCheck, FileDown } from "lucide-react";
 import { marcas, productosPorMarca } from "./catalogo";
 import { meta, PageHero } from "@/components/site-chrome";
 import {
@@ -262,6 +262,24 @@ function MarcaCatalogo() {
                         </li>
                       ))}
                     </ul>
+                  </section>
+                )}
+
+                {productoSeleccionado.nombre === "Carrier®" && marca.slug === "corteva" && (
+                  <p className="mt-4 text-xs text-muted-foreground">Imagen ilustrativa del envase; consulta la etiqueta original para los datos oficiales.</p>
+                )}
+
+                {productoSeleccionado.fichaTecnica && (
+                  <section className="mt-7 border-t border-border pt-5">
+                    <div className="flex flex-wrap gap-3">
+                      <a href={productoSeleccionado.fichaTecnica} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground">
+                        Ver ficha técnica <ArrowUpRight aria-hidden="true" className="size-4" />
+                      </a>
+                      <a href={productoSeleccionado.fichaTecnica} download className="inline-flex items-center gap-2 rounded-full border border-primary px-4 py-3 text-sm font-semibold text-primary">
+                        <FileDown aria-hidden="true" className="size-4" /> Descargar PDF
+                      </a>
+                    </div>
+                    <p className="mt-3 text-xs leading-5 text-muted-foreground">Información resumida de la ficha técnica proporcionada. Lee y sigue las instrucciones de la etiqueta y consulta a un asesor técnico.</p>
                   </section>
                 )}
 

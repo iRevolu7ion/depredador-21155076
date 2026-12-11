@@ -1,3 +1,4 @@
+import cortevaLogo from "@/assets/brand-logos/CortevaLogo.jpeg";
 import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import { PageHero, meta } from "@/components/site-chrome";
 import catalogoVivero from "@/assets/catalogo-vivero.png";
@@ -115,6 +116,14 @@ export const marcas = [
     descripcion: "Fórmulas de alta eficiencia que garantizan una nutrición precisa y una protección superior para tu inversión.",
     logo: bioproductosLogo,
   },
+  {
+    id: "corteva",
+    slug: "corteva",
+    nombre: "Corteva",
+    categoria: "Bioestimulación y coadyuvantes",
+    descripcion: "Soluciones para la eficiencia nutricional, el desarrollo radicular y las aplicaciones agrícolas.",
+    logo: cortevaLogo,
+  },
 ] as const;
 
 type Producto = {
@@ -124,6 +133,7 @@ type Producto = {
   beneficios: string[];
   incluye: string[];
   imagen?: string;
+  fichaTecnica?: string;
 };
 
 export const productosTierraDeMonte: Producto[] = [
@@ -1156,6 +1166,45 @@ export const productosVegetalPrims: Producto[] = [
   },
   ];
 
+export const productosCorteva: Producto[] = [
+  {
+    nombre: "BlueN™",
+    categorias: "Bioestimulante · Nutrición vegetal",
+    descripcion: "Bioestimulante microbiano en polvo soluble que favorece el aprovechamiento del nitrógeno y la eficiencia nutricional de las plantas.",
+    beneficios: ["Favorece la eficiencia en el uso de nutrientes.", "Apoya la actividad fotosintética y el desarrollo radicular.", "Establece una asociación simbiótica con la planta."],
+    incluye: ["Methylobacterium symbioticum SB23", "3 × 10⁷ UFC/g", "Polvo soluble"],
+    imagen: "/catalogo/corteva/bluen.webp",
+    fichaTecnica: "/catalogo/corteva/bluen.pdf",
+  },
+  {
+    nombre: "Carrier®",
+    categorias: "Coadyuvante agrícola",
+    descripcion: "Coadyuvante a base de aceite vegetal de soya formulado en emulsión para favorecer la cobertura, adherencia y dispersión de las aplicaciones agrícolas.",
+    beneficios: ["Favorece la distribución y cobertura de las gotas.", "Mejora la adherencia sobre el objetivo.", "Ayuda a reducir pérdidas por deriva y evaporación."],
+    incluye: ["Aceite de soya 93 % p/p", "Emulsificante 7 % p/p", "Aceite en emulsión"],
+    imagen: "/catalogo/corteva/carrier.webp",
+    fichaTecnica: "/catalogo/corteva/carrier.pdf",
+  },
+  {
+    nombre: "MycoUp Activ",
+    categorias: "Inoculante biológico · Micorrizas",
+    descripcion: "Inoculante de base sólida con un hongo micorrizógeno arbuscular y un complejo orgánico-mineral, orientado al desarrollo radicular.",
+    beneficios: ["Promueve la colonización micorrízica y la actividad de la rizosfera.", "Favorece la absorción de agua y nutrientes.", "Apoya la tolerancia a condiciones de sequía y salinidad."],
+    incluye: ["Glomus iranicum var. tenuihypharum", "Complejo orgánico-mineral"],
+    imagen: "/catalogo/corteva/mycoup.webp",
+    fichaTecnica: "/catalogo/corteva/mycoup.pdf",
+  },
+  {
+    nombre: "TrichoSym Bio",
+    categorias: "Inoculante biológico · Bioestimulación",
+    descripcion: "Suspensión concentrada de Trichoderma harzianum cepa T78, que favorece el desarrollo vegetal y el aprovechamiento de nutrientes.",
+    beneficios: ["Favorece la solubilización y adquisición de nutrientes.", "Apoya el desarrollo del sistema radicular.", "Ayuda a la planta frente al estrés ambiental."],
+    incluye: ["Trichoderma harzianum T78", "5 × 10⁸ UFC/ml", "Suspensión concentrada"],
+    imagen: "/catalogo/corteva/trichosym.webp",
+    fichaTecnica: "/catalogo/corteva/trichosym.pdf",
+  },
+];
+
 export const productosPorMarca: Record<(typeof marcas)[number]["slug"], Producto[]> = {
   tierrademonte: productosTierraDeMonte,
   novedadesdasa: productosNovedadesDasa,
@@ -1163,6 +1212,7 @@ export const productosPorMarca: Record<(typeof marcas)[number]["slug"], Producto
   veganic: productosVeganic,
   grupoalgamar: productosGrupoAlgamar,
   bioproductos: productosBioProductos,
+  corteva: productosCorteva,
 };
 
 
