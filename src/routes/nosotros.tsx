@@ -171,7 +171,7 @@ function Nosotros() {
               className="aspect-[4/5] max-h-[490px] w-full rounded-2xl object-cover object-[center_70%]"
             />
             <figcaption className="mt-3 text-sm text-muted-foreground">
-              Control biológico en campo · Jose Maria Ibarra
+              Control biológico en campo · Jose Manuel Ibarra Jr
             </figcaption>
           </figure>
         )}
