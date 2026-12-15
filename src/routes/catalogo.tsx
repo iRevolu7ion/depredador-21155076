@@ -1,7 +1,9 @@
+import { useState } from "react";
+import { ProductoCatalogoDialog } from "@/components/producto-catalogo-dialog";
 import cortevaLogo from "@/assets/brand-logos/CortevaLogo.jpeg";
-import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
-import { PageHero, meta } from "@/components/site-chrome";
-import catalogoVivero from "@/assets/catalogo-vivero.png";
+import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
+import { meta } from "@/components/site-chrome";
+import surcosCatalogo from "@/assets/surcos-catalogo.webp";
 import tierraDeMonteLogo from "@/assets/brand-logos/TierraDeMonte-logo.png";
 import novedadesDasaLogo from "@/assets/brand-logos/NovedadesDasa-logo.png";
 import vegetalPrimsLogo from "@/assets/brand-logos/VegetalPrims-logo.png";
@@ -126,7 +128,7 @@ export const marcas = [
   },
 ] as const;
 
-type Producto = {
+export type Producto = {
   nombre: string;
   categorias: string;
   descripcion: string;
@@ -1223,14 +1225,30 @@ export const Route = createFileRoute("/catalogo")({
       "Productos de nutrición, protección, bioestimulación y especialidades agrícolas.",
     ),
   component: () => (
-    <>
-      <PageHero
-        eyebrow="Catálogo"
-        title="Catálogo de productos"
-        intro="Conoce los productos de nuestras distintas líneas para nutrición, protección y bioestimulación de cultivos."
-        backgroundImage={catalogoVivero}
-      />
+    <div className="relative isolate bg-background">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[34rem] overflow-hidden"
+      >
+        <img
+          src={surcosCatalogo}
+          alt=""
+          fetchPriority="high"
+          className="size-full object-cover object-[50%_33%]"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(5,33,22,0.64),rgba(5,33,22,0.52)_47%,var(--background)_76%)]" />
+      </div>
+      <header className="mx-auto flex min-h-96 max-w-7xl flex-col justify-center px-6 pb-28 pt-14 text-white">
+        <h1 className="max-w-3xl text-4xl leading-tight text-white sm:text-5xl md:text-6xl">
+          Catálogo de productos
+        </h1>
+        <p className="mt-4 max-w-xl text-base leading-7 sm:text-lg">
+          Conoce los productos de nuestras distintas líneas para nutrición, protección y bioestimulación de cultivos.
+        </p>
+      </header>
+      <ExploradorCatalogo />
       <nav
+        id="marcas-catalogo"
         aria-label="Marcas del catálogo"
         className="mx-auto grid max-w-7xl gap-4 px-6 py-10 sm:grid-cols-2 lg:grid-cols-3"
       >
@@ -1294,6 +1312,101 @@ export const Route = createFileRoute("/catalogo")({
           Conoce nuestros insectos benéficos
         </Link>
       </div>
-    </>
+    </div>
   ),
 });
+
+const TAMANO_PAGINA = 12;
+
+function normalizarBusqueda(valor: string) {
+  return valor.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLocaleLowerCase("es").trim();
+}
+
+function ExploradorCatalogo() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  return pathname.replace(/\/$/, "") === "/catalogo" ? <ProductosDelCatalogo /> : null;
+}
+
+function ProductosDelCatalogo() {
+  const [busqueda, setBusqueda] = useState("");
+  const [limite, setLimite] = useState(TAMANO_PAGINA);
+  const [seleccion, setSeleccion] = useState<{
+    producto: Producto;
+    marca: (typeof marcas)[number];
+  } | null>(null);
+
+  const consulta = normalizarBusqueda(busqueda);
+  const resultados = marcas.flatMap((marca) =>
+    productosPorMarca[marca.slug]
+      .filter((producto) => normalizarBusqueda(producto.nombre).includes(consulta))
+      .map((producto) => ({ marca, producto })),
+  );
+
+  return (
+    <section aria-labelledby="productos-catalogo" className="mx-auto max-w-7xl px-6 py-10">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 id="productos-catalogo" className="text-3xl font-bold">Todos los productos</h2>
+        <a href="#marcas-catalogo" className="text-sm font-semibold text-primary underline underline-offset-4">
+          Explorar por marca
+        </a>
+      </div>
+      <label htmlFor="buscar-producto" className="mt-5 block text-sm font-semibold">
+        Buscar por nombre
+      </label>
+      <input
+        id="buscar-producto"
+        type="search"
+        value={busqueda}
+        onChange={(event) => {
+          setBusqueda(event.target.value);
+          setLimite(TAMANO_PAGINA);
+        }}
+        placeholder="Ej. BlueN"
+        className="mt-2 w-full max-w-lg rounded-xl border border-border bg-card px-4 py-3 focus-visible:outline-2 focus-visible:outline-primary"
+      />
+      <p aria-live="polite" className="mt-3 text-sm text-muted-foreground">
+        {resultados.length === 1 ? "1 producto" : `${resultados.length} productos`}
+      </p>
+      {resultados.length === 0 ? (
+        <p className="mt-4">No encontramos productos con ese nombre.</p>
+      ) : (
+        <ul className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          {resultados.slice(0, limite).map(({ producto, marca }) => (
+            <li key={`${marca.slug}:${producto.nombre}`} className="min-w-0">
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                onClick={() => setSeleccion({ producto, marca })}
+                className="h-full w-full overflow-hidden rounded-xl border border-border bg-card text-left shadow-sm hover:shadow-md focus-visible:outline-2 focus-visible:outline-primary"
+              >
+                <span className="flex aspect-[4/5] items-center justify-center bg-white p-3">
+                  {producto.imagen && <img src={producto.imagen} alt="" loading="lazy" className="h-full w-full object-contain" />}
+                </span>
+                <span className="block p-4">
+                  <span className="block text-xs text-muted-foreground">{marca.nombre}</span>
+                  <span className="mt-1 block font-semibold">{producto.nombre}</span>
+                  <span className="mt-1 block text-xs text-muted-foreground">{producto.categorias}</span>
+                  <span className="mt-3 block text-sm font-semibold text-primary">Ver producto</span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {limite < resultados.length && (
+        <button type="button" onClick={() => setLimite(limite + TAMANO_PAGINA)} className="mt-6 rounded-full border border-primary px-5 py-2.5 font-semibold text-primary hover:bg-primary/5">
+          Ver más productos
+        </button>
+      )}
+      {seleccion && (
+        <ProductoCatalogoDialog
+          productoSeleccionado={seleccion.producto}
+          marcaNombre={seleccion.marca.nombre}
+          marcaLogo={seleccion.marca.logo}
+          marcaSlug={seleccion.marca.slug}
+          onClose={() => setSeleccion(null)}
+        />
+      )}
+    </section>
+  );
+}
