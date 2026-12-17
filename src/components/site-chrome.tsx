@@ -9,7 +9,7 @@ export const NAV = [
   { to: "/catalogo", label: "Catálogo de productos" },
   { to: "/insectos-beneficos", label: "Insectos benéficos" },
   { to: "/regenerativo", label: "Regenerativo suelos" },
-  { to: "/nutricion", label: "Nutrición / Estimulación" },
+  { to: "/nutricion", label: "Nutrición y Bioestimulación" },
 ] as const;
 
 export function SiteHeader() {
@@ -26,7 +26,7 @@ export function SiteHeader() {
             </span>
           </span>
         </Link>
-        <nav className="hidden gap-6 lg:flex">
+        <nav className="hidden gap-6 xl:flex">
           {NAV.map((n) => (
             <Link
               key={n.to}
@@ -39,12 +39,12 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <button className="lg:hidden text-primary" onClick={() => setOpen(!open)} aria-label="Menú">
+        <button className="xl:hidden text-primary" onClick={() => setOpen(!open)} aria-label="Menú">
           {open ? <X /> : <Menu />}
         </button>
       </div>
       {open && (
-        <nav className="flex flex-col gap-1 border-t border-border px-6 py-3 lg:hidden">
+        <nav className="flex flex-col gap-1 border-t border-border px-6 py-3 xl:hidden">
           {NAV.map((n) => (
             <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="py-2 text-sm font-medium text-foreground">
               {n.label}
