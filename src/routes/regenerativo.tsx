@@ -1,5 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, Leaf, Sprout, Wind } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { ArrowDown, MessageCircle, Droplets, Sprout, Layers } from "lucide-react";
 import { meta } from "@/components/site-chrome";
 import sueloFondo from "@/assets/HeroRegenerativo2.jpeg";
 import huertoProductos from "@/assets/WhatsApp Image 2026-10-27 at 23.33.50.jpeg";
@@ -32,7 +33,7 @@ const fotosCampo = [
   {
     src: kalanEnCultivo,
     alt: "Envase de Kalan en medio de hileras de cultivo",
-    descripcion: "Kalan aplicado en una parcela productiva",
+    descripcion: "Kalan en una parcela de cultivo",
     proporciones: "aspect-[3/4]",
   },
   {
@@ -47,71 +48,44 @@ const fotosCampo = [
     descripcion: "Asesoría técnica en el huerto",
     proporciones: "aspect-[3/4]",
   },
-  {
-    src: diagnosticoEnCampo,
-    alt: "Equipo técnico revisando el suelo en un cultivo protegido",
-    descripcion: "Observación del suelo y sus condiciones en campo",
-    proporciones: "aspect-[4/3]",
-  },
 ];
 
-const etapas = [
+const observaciones = [
   {
-    numero: "01",
-    icon: Wind,
-    titulo: "Reactivar el suelo",
-    texto:
-      "Aportar materia orgánica y fuentes biológicas que ayuden a recuperar la actividad y el equilibrio del suelo.",
-    recursos: ["Kalan", "Nutripel", "BIDA", "Ámbar", "Algas", "Pescado"],
+    icon: Layers,
+    titulo: "Suelo duro o con costra",
+    detalle: "La superficie se endurece al secarse o cuesta trabajo abrir el suelo.",
   },
   {
-    numero: "02",
+    icon: Droplets,
+    titulo: "Agua estancada",
+    detalle: "Después del riego quedan charcos en algunas partes de la parcela.",
+  },
+  {
     icon: Sprout,
-    titulo: "Acompañar la vida bajo tierra",
-    texto:
-      "Favorecer el desarrollo de las raíces y crear condiciones para que los microorganismos benéficos se establezcan.",
-    recursos: ["ReviB", "ReFuerza"],
-  },
-  {
-    numero: "03",
-    icon: Leaf,
-    titulo: "Devolver al ciclo",
-    texto:
-      "Integrar la materia orgánica al sistema para apoyar su transformación y el aprovechamiento de sus nutrientes.",
-    recursos: ["ReIntegra"],
+    titulo: "Raíces poco desarrolladas",
+    detalle:
+      "Al revisar las plantas, las raíces son cortas o se concentran cerca de la superficie.",
   },
 ];
 
-const resultados = [
-  {
-    numero: "01",
-    titulo: "El suelo respira",
-    texto: "Un suelo activo favorece el intercambio de aire y agua en la zona radicular.",
-  },
-  {
-    numero: "02",
-    titulo: "Las raíces se desarrollan",
-    texto: "Un entorno más favorable acompaña el crecimiento y exploración de las raíces.",
-  },
-  {
-    numero: "03",
-    titulo: "Los microorganismos sobreviven",
-    texto: "La vida microbiana necesita alimento y condiciones adecuadas para establecerse.",
-  },
-  {
-    numero: "04",
-    titulo: "Las plantas producen",
-    texto: "Un suelo funcional contribuye a sostener cultivos vigorosos y productivos.",
-  },
-];
-
-export const Route = createFileRoute("/regenerativo")({
-  head: () =>
-    meta(
-      "Agricultura regenerativa — Depredador",
-      "Conoce cómo acompañamos la regeneración del suelo, la actividad microbiana y el desarrollo de las raíces.",
-    ),
-  component: () => (
+function Regeneracion() {
+  const [seleccion, cambiarSeleccion] = useState<string[]>([]);
+  const [cultivo, cambiarCultivo] = useState("");
+  const [zona, cambiarZona] = useState("");
+  const [nota, cambiarNota] = useState("");
+  const mensaje = [
+    "Hola, Depredador. Me gustaría recibir asesoría sobre la regeneración de mi suelo.",
+    cultivo.trim() && "Cultivo: " + cultivo.trim(),
+    zona.trim() && "Ubicación: " + zona.trim(),
+    seleccion.length > 0 && "En mi parcela observo: " + seleccion.join(", "),
+    nota.trim() && "Comentarios: " + nota.trim(),
+    "¿Qué información necesitan para orientarme?",
+  ]
+    .filter(Boolean)
+    .join("\n");
+  const whatsapp = "https://wa.me/526291019314?text=" + encodeURIComponent(mensaje);
+  return (
     <>
       <section className="relative isolate flex min-h-[30rem] items-center overflow-hidden bg-primary sm:min-h-[36rem]">
         <img
@@ -129,102 +103,140 @@ export const Route = createFileRoute("/regenerativo")({
               Regeneración de suelos
             </p>
             <h1 className="mt-5 font-display text-4xl font-semibold leading-tight sm:text-6xl">
-              Reactivemos la energía del suelo
+              ¿Qué te dice el suelo de tu parcela?
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-7 text-primary-foreground/85 sm:text-lg sm:leading-8">
-              Un sistema regenerativo se construye acompañando la vida bajo tierra: el suelo
-              respira, las raíces se desarrollan, los microorganismos sobreviven y las plantas
-              producen.
+              Cuéntanos cómo se comporta el agua después del riego o qué observas en las raíces.
+              Nuestro equipo te ayudará a identificar qué conviene revisar.
             </p>
             <a
               href="#sistema"
               className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-bold text-accent-foreground transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
             >
-              Conoce el sistema
+              Describir mi parcela
               <ArrowDown aria-hidden="true" className="size-4" />
             </a>
           </div>
         </div>
       </section>
 
-      <section id="sistema" className="scroll-mt-20 bg-background px-6 py-16 sm:py-24">
+      <section id="sistema" className="scroll-mt-20 bg-background px-5 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl">
-          <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
-              Un proceso, no una receta
+          <fieldset>
+            <legend className="font-display text-3xl sm:text-4xl">
+              ¿Qué has observado en campo?
+            </legend>
+            <p className="mt-3 text-muted-foreground">
+              Puedes marcar varias opciones o escribir tu propia observación.
             </p>
-            <h2 className="mt-3 text-3xl text-foreground sm:text-4xl">
-              Reconstruir el equilibrio desde el suelo
-            </h2>
-            <p className="mt-4 leading-7 text-muted-foreground">
-              La regeneración combina distintas herramientas de acuerdo con las necesidades del
-              terreno y del cultivo. La selección, el orden y el manejo se definen con diagnóstico y
-              acompañamiento técnico.
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-5 lg:grid-cols-3">
-            {etapas.map(({ numero, icon: Icon, titulo, texto, recursos }) => (
-              <article
-                key={numero}
-                className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition-shadow hover:shadow-lg sm:p-8"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-display text-4xl text-primary/35">{numero}</span>
-                  <span className="flex size-12 items-center justify-center rounded-full bg-secondary text-primary">
-                    <Icon aria-hidden="true" className="size-6" />
+            <div className="mt-7 grid gap-4 md:grid-cols-3">
+              {observaciones.map(({ icon: Icon, titulo, detalle }) => (
+                <label key={titulo} className="relative cursor-pointer">
+                  <input
+                    type="checkbox"
+                    aria-label={titulo}
+                    className="peer absolute right-6 top-6 size-5 accent-[#103b2a]"
+                    checked={seleccion.includes(titulo)}
+                    onChange={() =>
+                      cambiarSeleccion((actual) =>
+                        actual.includes(titulo)
+                          ? actual.filter((item) => item !== titulo)
+                          : [...actual, titulo],
+                      )
+                    }
+                  />
+                  <span className="block h-full rounded-2xl border border-border bg-card p-6 hover:border-primary peer-checked:bg-secondary peer-checked:ring-2 peer-checked:ring-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4">
+                    <Icon aria-hidden="true" className="size-8 text-primary" />
+                    <span className="mt-5 block font-display text-2xl">{titulo}</span>
+                    <span className="mt-2 block text-sm leading-6 text-muted-foreground">
+                      {detalle}
+                    </span>
                   </span>
-                </div>
-                <h3 className="mt-6 text-2xl text-card-foreground">{titulo}</h3>
-                <p className="mt-3 min-h-20 text-sm leading-6 text-muted-foreground">{texto}</p>
-                <div className="mt-6 border-t border-border pt-5">
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">
-                    Herramientas del sistema
-                  </p>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {recursos.map((recurso) => (
-                      <li
-                        key={recurso}
-                        className="rounded-full border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground"
-                      >
-                        {recurso}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-secondary/70 px-6 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
-              Lo que buscamos construir
-            </p>
-            <h2 className="mt-3 text-3xl text-foreground sm:text-4xl">
-              Señales de un sistema más vivo
-            </h2>
-          </div>
-          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {resultados.map((resultado) => (
-              <li
-                key={resultado.numero}
-                className="rounded-xl border border-border/80 bg-card p-5 shadow-sm sm:p-6"
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <div className="mt-7 grid items-start gap-6 rounded-3xl bg-secondary p-6 sm:p-9 lg:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <h2 className="text-2xl sm:col-span-2">Detalles de la parcela (opcionales)</h2>
+              <label className="min-w-0 text-sm font-semibold">
+                Cultivo
+                <input
+                  className="mt-2 block w-full rounded-xl border bg-card p-3 font-normal"
+                  maxLength={60}
+                  placeholder="Ej. cebolla"
+                  value={cultivo}
+                  onChange={(e) => cambiarCultivo(e.target.value)}
+                />
+              </label>
+              <label className="min-w-0 text-sm font-semibold">
+                Municipio y estado
+                <input
+                  className="mt-2 block w-full rounded-xl border bg-card p-3 font-normal"
+                  maxLength={90}
+                  placeholder="Ej. Delicias, Chihuahua"
+                  value={zona}
+                  onChange={(e) => cambiarZona(e.target.value)}
+                />
+              </label>
+              <label className="text-sm font-semibold sm:col-span-2">
+                ¿Qué más has notado?
+                <textarea
+                  className="mt-2 block w-full rounded-xl border bg-card p-3 font-normal"
+                  rows={3}
+                  maxLength={300}
+                  placeholder="Ej. Ocurre desde el último riego en dos surcos."
+                  value={nota}
+                  onChange={(e) => cambiarNota(e.target.value)}
+                />
+              </label>
+            </div>
+            <div className="min-w-0 rounded-2xl bg-[#103b2a] p-6 text-white">
+              <h2 className="text-2xl text-white">Tu consulta</h2>
+              <p className="my-4 whitespace-pre-line text-sm leading-6 [overflow-wrap:anywhere]">
+                {mensaje}
+              </p>
+              <a
+                href={whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#d5efad] px-5 py-3 text-sm font-bold text-[#103b2a] hover:bg-white"
               >
-                <span className="text-xs font-bold tracking-[0.16em] text-primary">
-                  {resultado.numero}
-                </span>
-                <h3 className="mt-3 text-xl text-card-foreground">{resultado.titulo}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">{resultado.texto}</p>
-              </li>
-            ))}
-          </ol>
+                <MessageCircle className="size-5 shrink-0" aria-hidden="true" /> Solicitar asesoría
+                por WhatsApp
+              </a>
+              <p className="mt-3 text-xs text-white/80">
+                Podrás editar el mensaje en WhatsApp antes de enviarlo.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
-
+      <section className="bg-secondary/60 px-6 py-14">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2">
+          <img
+            src={diagnosticoEnCampo}
+            alt="Revisión del suelo en un cultivo protegido"
+            loading="lazy"
+            className="aspect-[4/3] w-full rounded-2xl object-cover"
+          />
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-primary">
+              Regeneración de suelos
+            </p>
+            <h2 className="mt-4 text-3xl sm:text-4xl">Lo que revisamos contigo</h2>
+            <p className="mt-4 leading-7">
+              El mismo síntoma puede tener distintas causas. Para entender tu parcela, nos interesa
+              saber en qué zonas aparece y desde cuándo lo observas.
+            </p>
+            <p className="mt-4 leading-7">
+              Revisamos la estructura del suelo, cómo se mueve el agua y dónde crecen las raíces.
+              Con esa información podemos conversar sobre el manejo de la materia orgánica y definir
+              qué cambios conviene seguir en campo.
+            </p>
+          </div>
+        </div>
+      </section>
       <section aria-labelledby="fotos-campo-titulo" className="bg-background px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-2xl">
@@ -266,23 +278,32 @@ export const Route = createFileRoute("/regenerativo")({
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
               Cada suelo es distinto
             </p>
-            <h2 className="mt-3 max-w-2xl text-2xl sm:text-3xl">
-              Diseñemos un camino regenerativo para tu cultivo
-            </h2>
+            <h2 className="mt-3 max-w-2xl text-2xl sm:text-3xl">Hablemos de tu parcela</h2>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-primary-foreground/80">
-              Consulta nuestro catálogo y acércate al equipo para valorar las herramientas adecuadas
-              para tu sistema.
+              Si tienes fotos de las raíces o del suelo después del riego, puedes compartirlas en el
+              chat.
             </p>
           </div>
-          <Link
-            to="/catalogo"
+          <a
+            href={whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-bold text-accent-foreground transition-colors hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
           >
-            Explorar catálogo
-            <ArrowRight aria-hidden="true" className="size-4" />
-          </Link>
+            Hablar por WhatsApp
+            <MessageCircle aria-hidden="true" className="size-4" />
+          </a>
         </div>
       </section>
     </>
-  ),
+  );
+}
+
+export const Route = createFileRoute("/regenerativo")({
+  head: () =>
+    meta(
+      "Regeneración de suelos — Depredador",
+      "Consulta a nuestro equipo sobre las condiciones de tu parcela, el riego y el desarrollo de las raíces.",
+    ),
+  component: Regeneracion,
 });

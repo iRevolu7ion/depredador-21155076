@@ -8,7 +8,7 @@ export const NAV = [
   { to: "/nosotros", label: "Nosotros" },
   { to: "/catalogo", label: "Catálogo de productos" },
   { to: "/insectos-beneficos", label: "Insectos benéficos" },
-  { to: "/regenerativo", label: "Regenerativo suelos" },
+  { to: "/regenerativo", label: "Regeneración de suelos" },
   { to: "/nutricion", label: "Nutrición y Bioestimulación" },
 ] as const;
 
