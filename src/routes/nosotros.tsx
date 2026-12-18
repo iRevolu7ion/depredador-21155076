@@ -21,7 +21,7 @@ import grupoAlgamarLogo from "@/assets/brand-logos/AlgaMar-logo.png";
 import bioproductosLogo from "@/assets/bioproducts.png";
 import chema from "@/assets/chema.jpeg";
 import CortevaLogo from "@/assets/brand-logos/CortevaLogo.jpeg";
-
+import etapahojas from "@/assets/etapa-hojas.webp"
 const propuestas = [
   "Soluciones integrales en nutrición, protección y bioestimulación.",
   "Productos de alta calidad y respaldo científico.",
@@ -91,6 +91,21 @@ const estrategias = [
     text: "Acompañamiento técnico durante y después del ciclo de producción.",
   },
 ];
+function Asesoria({ texto }: { texto: string }) {
+  const mensaje =
+    "Hola, Depredador. Me gustaría recibir asesoría para mi cultivo. ¿Qué información necesitan para orientarme?";
+  return (
+    <a
+      href={"https://wa.me/526291019314?text=" + encodeURIComponent(mensaje)}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#d2f594] px-6 py-3 font-bold text-[#102d1b] transition-colors hover:bg-white"
+    >
+      <MessageCircle className="size-5" aria-hidden="true" />
+      {texto}
+    </a>
+  );
+}
 
 type Perfil = { nombre: string; cargo: string; foto: string; biografia: string[]; frase?: string };
 // Cuando dispongas del retrato, guarda el WebP transparente en public/
@@ -411,21 +426,19 @@ function Nosotros() {
           ))}
         </ul>
       </section>
-      <section className="bg-primary px-6 py-16 text-center text-primary-foreground">
-        <h2 className="text-4xl sm:text-5xl">Crezcamos juntos.</h2>
-        <p className="mt-4">Cuéntanos qué cultivas y en qué podemos ayudarte.</p>
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          href={
-            "https://wa.me/526291019314?text=" +
-            encodeURIComponent("Hola, Depredador. Me gustaría recibir asesoría para mi cultivo.")
-          }
-          className={boton + " mt-7 bg-background text-foreground hover:bg-secondary"}
-        >
-          <MessageCircle size={19} aria-hidden />
-          Hablar por WhatsApp
-        </a>
+      <section className="relative isolate flex min-h-80 flex-col items-center justify-center overflow-hidden bg-[#103b2a] px-5 py-16 text-center">
+        <img
+          src={etapahojas}
+          alt=""
+          loading="lazy"
+          className="absolute inset-0 -z-20 size-full object-cover object-[27%_36%]"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#082b1b]/40 via-[#082b1b]/65 to-[#082b1b]/85" />
+        <h2 className="mb-7 max-w-2xl text-balance text-4xl text-white sm:text-6xl">
+          Crezcamos juntos.
+Cuéntanos qué cultivas y en qué podemos ayudarte.
+        </h2>
+        <Asesoria texto="Hablar con un asesor" />
       </section>
     </>
   );
